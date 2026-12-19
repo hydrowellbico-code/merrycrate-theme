@@ -1,0 +1,9 @@
+# Admin API 2026-10 (not run by any tool). One call per entry of shopify-import/collections-graphql-variables.json.
+# Creates a smart collection "mc-<category>" (tag merrycrate AND tag mc-<category>) with the custom.icon metafield,
+# then publish it to the Online Store publication only (publishablePublish).
+mutation CollectionCreate($collection: CollectionCreateInput!) {
+  collectionCreate(collection: $collection) {
+    collection { id handle title }
+    userErrors { field message }
+  }
+}

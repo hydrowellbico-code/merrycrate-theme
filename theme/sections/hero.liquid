@@ -1,0 +1,99 @@
+{%- liquid
+  assign col = collections['mc-tous-nos-cadeaux']
+  if section.settings.collection and section.settings.collection != blank
+    assign col = section.settings.collection
+    unless col.title
+      assign col = collections[section.settings.collection]
+    endunless
+  endif
+  assign has_image = false
+  if section.settings.image and section.settings.image != blank
+    assign has_image = true
+  endif
+-%}
+<section class="hero{% if has_image %} hero--image{% endif %}" aria-labelledby="HeroTitle-{{ section.id }}">
+  {%- if has_image -%}
+    <div class="hero__bg"><img src="{{ section.settings.image | image_url: width: 2000 }}" alt="{{ section.settings.image.alt | escape }}" width="2000" height="{{ 2000 | divided_by: section.settings.image.aspect_ratio | round }}" loading="eager" fetchpriority="high"></div>
+  {%- endif -%}
+  <div class="wrap hero__in">
+    <div class="hero__content">
+      <div class="hero__top">
+        {%- if section.settings.eyebrow and section.settings.eyebrow != blank -%}<p class="eyebrow">{% render 'icon', name: 'snowflake' %}{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="hero__title" id="HeroTitle-{{ section.id }}">{{ section.settings.title | escape }}{% if section.settings.title_accent and section.settings.title_accent != blank %} <em>{{ section.settings.title_accent | escape }}</em>{% endif %}</h2>
+        {%- if section.settings.text and section.settings.text != blank -%}<p class="hero__sub">{{ section.settings.text | escape }}</p>{%- endif -%}
+      </div>
+      <div class="hero__bottom">
+        <div class="hero__ctas">
+          {%- if section.settings.button_label and section.settings.button_label != blank -%}<a class="btn btn--cta btn--berry" href="{{ section.settings.button_link | default: '/collections' }}">{{ section.settings.button_label | escape }}</a>{%- endif -%}
+          {%- if section.settings.button2_label and section.settings.button2_label != blank -%}<a class="btn btn--cta {% if has_image %}btn--outline-light{% else %}btn--outline{% endif %}" href="{{ section.settings.button2_link | default: '/collections/mc-tous-nos-cadeaux' }}">{{ section.settings.button2_label | escape }}</a>{%- endif -%}
+        </div>
+        {%- if section.blocks.size > 0 -%}
+          <div class="hero__badges">
+            {%- for block in section.blocks -%}
+              <div class="hero__badge" {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon %}<span>{{ block.settings.text | escape | replace: '|', '<br>' }}</span></div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+    {%- unless has_image -%}
+      <div class="hero__art">
+        <div class="hero__stack">
+          {%- assign shown = 0 -%}
+          {%- for p in col.products limit: 3 -%}
+            {%- if p.featured_image -%}
+              <a class="hero__card" href="{{ p.url }}"><img src="{{ p.featured_image | image_url: width: 500, height: 500, crop: 'center' }}" alt="{{ p.featured_image.alt | default: p.title | escape }}" width="500" height="500" loading="eager"><span>{{ p.title | escape }}</span><em>{{ p.price | money }}</em></a>
+              {%- assign shown = shown | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if shown < 3 -%}
+            {%- assign fp = col.products.first -%}
+            {%- for img in fp.images offset: 1 limit: 3 -%}
+              {%- if shown < 3 -%}
+                <a class="hero__card" href="{{ fp.url }}"><img src="{{ img | image_url: width: 500, height: 500, crop: 'center' }}" alt="{{ img.alt | default: fp.title | escape }}" width="500" height="500" loading="eager"><span>{{ fp.title | escape }}</span><em>{{ fp.price | money }}</em></a>
+                {%- assign shown = shown | plus: 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+          {%- if shown == 0 -%}
+            <span class="hero__card"><span class="hero__ph hero__ph--berry" aria-hidden="true">{% render 'icon', name: 'gift', size: 48, stroke: 1.5 %}</span></span>
+            <span class="hero__card"><span class="hero__ph hero__ph--pine" aria-hidden="true">{% render 'icon', name: 'tree-pine', size: 48, stroke: 1.5 %}</span></span>
+            <span class="hero__card"><span class="hero__ph hero__ph--gold" aria-hidden="true">{% render 'icon', name: 'sparkles', size: 48, stroke: 1.5 %}</span></span>
+          {%- endif -%}
+        </div>
+        {%- if section.settings.show_ribbon -%}<span class="hero__ribbon" aria-hidden="true"><span><b>J-<span data-xmas-days>…</span></b>avant Noël</span></span>{%- endif -%}
+      </div>
+    {%- endunless -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Héros",
+  "class": "section-hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image de fond", "info": "Sans image : une pile de 3 cartes produit est affichée." },
+    { "type": "collection", "id": "collection", "label": "Collection des cartes produit", "info": "Vide : tous les produits." },
+    { "type": "text", "id": "eyebrow", "label": "Surtitre", "default": "Votre boutique de Noël" },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Des cadeaux qui" },
+    { "type": "text", "id": "title_accent", "label": "Fin du titre (couleur)", "default": "font briller Noël" },
+    { "type": "textarea", "id": "text", "label": "Texte", "default": "Jouets, lumières, déco, papeterie et idées malines : trouvez le cadeau parfait pour chacun, rangé par catégorie." },
+    { "type": "text", "id": "button_label", "label": "Bouton principal", "default": "Nos idées cadeaux" },
+    { "type": "url", "id": "button_link", "label": "Lien du bouton principal" },
+    { "type": "text", "id": "button2_label", "label": "Bouton secondaire", "default": "Voir tous les cadeaux" },
+    { "type": "url", "id": "button2_link", "label": "Lien du bouton secondaire" },
+    { "type": "checkbox", "id": "show_ribbon", "label": "Pastille « J-xx avant Noël »", "default": true }
+  ],
+  "blocks": [
+    { "type": "badge", "name": "Pictogramme", "settings": [
+      { "type": "select", "id": "icon", "label": "Icône", "options": [
+        { "value": "gift", "label": "Cadeau" }, { "value": "tree", "label": "Sapin" }, { "value": "lock", "label": "Cadenas" }, { "value": "mail", "label": "E-mail" },
+        { "value": "chat", "label": "Bulle" }, { "value": "sparkle", "label": "Étincelle" }, { "value": "star", "label": "Étoile" }, { "value": "heart", "label": "Cœur" }, { "value": "calendar", "label": "Calendrier" }
+      ], "default": "gift" },
+      { "type": "text", "id": "text", "label": "Texte", "info": "« | » crée un retour à la ligne.", "default": "Idées pour|toute la famille" }
+    ] }
+  ],
+  "max_blocks": 3,
+  "presets": [ { "name": "Héros" } ]
+}
+{% endschema %}

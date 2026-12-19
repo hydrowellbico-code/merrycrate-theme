@@ -1,0 +1,17 @@
+{%- comment -%} Étapes numérotées (fond teinté), données : product.metafields.custom.page.value.steps. {%- endcomment -%}
+{%- assign st = product.metafields.custom.page.value.steps -%}
+{%- if st.items.size > 0 -%}
+<section class="pp-sec pp-sky"><div class="pp-wrap">
+  {%- if st.heading and st.heading != blank -%}<h2>{{ st.heading | escape }}</h2>{%- endif -%}
+  {%- if st.lead and st.lead != blank -%}<p class="lead">{{ st.lead | escape }}</p>{%- endif -%}
+  <div class="pp-steps">
+    {%- for it in st.items -%}
+      <div class="pp-step"><div class="n">{{ forloop.index }}</div>{% if it.title and it.title != blank %}<h3>{{ it.title | escape }}</h3>{% endif %}{% if it.text and it.text != blank %}<p>{{ it.text | escape }}</p>{% endif %}</div>
+    {%- endfor -%}
+  </div>
+</div></section>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Fiche : étapes", "settings": [] }
+{% endschema %}

@@ -1,0 +1,25 @@
+{%- comment -%} Bandeau défilant, données : product.metafields.custom.page.value.marquee (répété 8 fois).
+  Le texte est découpé sur « ✶ » ou « · » : chaque morceau est séparé par une petite étincelle SVG (données inchangées). {%- endcomment -%}
+{%- liquid
+  assign mq = product.metafields.custom.page.value.marquee
+  assign mq_items = mq | replace: '✶', '·' | split: '·'
+  assign mq_clean = ''
+  for it in mq_items
+    assign t = it | strip
+    if t != ''
+      if mq_clean != ''
+        assign mq_clean = mq_clean | append: ' | '
+      endif
+      assign mq_clean = mq_clean | append: t
+    endif
+  endfor
+  assign mq_list = mq_clean | split: ' | '
+-%}
+{%- if mq_clean != '' -%}
+{%- capture mq_sep -%}<span class="pp-gar__sep">{% render 'icon', name: 'sparkle', size: 14, fill: true, stroke: 1.5 %}</span>{%- endcapture -%}
+<div class="pp-gar" role="marquee" aria-label="{{ mq_list | join: ', ' | escape }}"><div class="tr" aria-hidden="true">{%- for i in (1..8) -%}{%- for t in mq_list -%}<span class="pp-gar__it">{{ t | escape }}</span>{{ mq_sep }}{%- endfor -%}{%- endfor -%}</div></div>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Fiche : bandeau défilant", "settings": [] }
+{% endschema %}

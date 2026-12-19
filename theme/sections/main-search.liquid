@@ -1,0 +1,44 @@
+<div class="wrap simple">
+  <h1 class="simple__title">{{ section.settings.heading | default: 'Recherche' | escape }}</h1>
+  <form action="{{ routes.search_url | default: '/search' }}" method="get" role="search" class="searchbar">
+    <label class="sr" for="SearchInput">Rechercher</label>
+    <input type="hidden" name="type" value="product">
+    <input class="input" id="SearchInput" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Un cadeau, une catégorie…" autocomplete="off">
+    <button type="submit" class="btn btn--pine">Rechercher</button>
+  </form>
+  {%- if search.performed -%}
+    {%- comment -%} MerryCrate DEMO isolation: only products tagged merrycrate (no host-store products, pages or articles). {%- endcomment -%}
+    {%- assign mc_hits = 0 -%}
+    {%- capture mc_cards -%}
+      {% paginate search.results by 250 %}
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' or item.variants -%}
+            {%- if item.tags contains 'merrycrate' -%}
+              {%- assign mc_hits = mc_hits | plus: 1 -%}
+              <li>{% render 'product-card', product: item %}</li>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {% endpaginate %}
+    {%- endcapture -%}
+    {%- if mc_hits > 0 -%}
+      <p class="search__count" role="status">{% if mc_hits == 1 %}1 résultat{% else %}{{ mc_hits }} résultats{% endif %} pour « {{ search.terms | escape }} »</p>
+      <ul class="grid" role="list">{{ mc_cards }}</ul>
+    {%- else -%}
+      <div class="empty" role="status">
+        <div class="empty__ic" aria-hidden="true">{% render 'icon', name: 'search', size: 44, stroke: 1.5 %}</div>
+        <h2>Aucun résultat</h2>
+        <p>Aucune idée cadeau ne correspond à « {{ search.terms | escape }} ». Essayez un autre mot ou parcourez nos catégories.</p>
+        <a class="btn btn--pine" href="{{ routes.collections_url | default: '/collections' }}">Voir nos idées cadeaux</a>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Recherche",
+  "class": "section-main-search",
+  "settings": [ { "type": "text", "id": "heading", "label": "Titre", "default": "Recherche" } ]
+}
+{% endschema %}

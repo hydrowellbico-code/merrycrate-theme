@@ -1,0 +1,245 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "MerryCrate",
+    "theme_version": "1.0.0",
+    "theme_author": "MerryCrate",
+    "theme_documentation_url": "https://merrycrate.store",
+    "theme_support_url": "https://merrycrate.store/pages/contact"
+  },
+  {
+    "name": "Couleurs",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Palette MerryCrate. Le vert sapin colore les titres et le pied de page, le rouge baie les boutons d'achat et les prix."
+      },
+      {
+        "type": "color",
+        "id": "color_pine",
+        "label": "Vert sapin (titres, pied de page)",
+        "default": "#123b2c"
+      },
+      {
+        "type": "color",
+        "id": "color_pine_dark",
+        "label": "Sapin foncé (bandeaux sombres)",
+        "default": "#0b281e"
+      },
+      {
+        "type": "color",
+        "id": "color_berry",
+        "label": "Rouge baie (boutons, prix)",
+        "default": "#b4162f"
+      },
+      {
+        "type": "color",
+        "id": "color_berry_dark",
+        "label": "Baie foncé (survol)",
+        "default": "#8a0f23"
+      },
+      {
+        "type": "color",
+        "id": "color_gold",
+        "label": "Or (accents)",
+        "default": "#d9a441"
+      },
+      {
+        "type": "color",
+        "id": "color_cream",
+        "label": "Crème (fonds de cartes)",
+        "default": "#fbf5ea"
+      },
+      {
+        "type": "color",
+        "id": "color_paper",
+        "label": "Papier (fond de page)",
+        "default": "#fffdf8"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Encre (texte)",
+        "default": "#1f1a16"
+      },
+      {
+        "type": "color",
+        "id": "color_line",
+        "label": "Filets",
+        "default": "#eadfcd"
+      }
+    ]
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "info": "Vide : le logo MerryCrate (cadeau + nom) est dessiné en texte."
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Largeur sur ordinateur",
+        "min": 80,
+        "max": 320,
+        "step": 10,
+        "unit": "px",
+        "default": 180
+      },
+      {
+        "type": "range",
+        "id": "logo_width_mobile",
+        "label": "Largeur sur mobile",
+        "min": 60,
+        "max": 240,
+        "step": 10,
+        "unit": "px",
+        "default": 140
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Formes",
+    "settings": [
+      {
+        "type": "range",
+        "id": "radius_button",
+        "label": "Arrondi des boutons et champs",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "default": 6
+      },
+      {
+        "type": "range",
+        "id": "radius_card",
+        "label": "Arrondi des cartes",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "default": 12
+      },
+      {
+        "type": "range",
+        "id": "radius_box",
+        "label": "Arrondi des encadrés",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "default": 24
+      },
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Largeur du contenu",
+        "min": 1000,
+        "max": 1600,
+        "step": 50,
+        "unit": "px",
+        "default": 1400
+      }
+    ]
+  },
+  {
+    "name": "Contact",
+    "settings": [
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "E-mail de contact",
+        "info": "Affiché sur la page Contact seulement s'il est rempli."
+      }
+    ]
+  },
+  {
+    "name": "Réseaux sociaux",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Seuls les liens remplis apparaissent dans le pied de page."
+      },
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest",
+        "label": "Pinterest"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "YouTube"
+      }
+    ]
+  },
+  {
+    "name": "Pays de la boutique",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Pour une boutique qui vend dans plusieurs marchés : code pays (ex. FR) à appliquer automatiquement aux visiteurs, pour afficher les prix du marché de ce pays. Laisser vide sur une boutique en euros à un seul marché."
+      },
+      {
+        "type": "text",
+        "id": "force_country",
+        "label": "Code pays imposé"
+      }
+    ]
+  },
+  {
+    "name": "Panier : suggestions",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "cart_upsell_enable",
+        "label": "Proposer d'autres cadeaux dans le panier",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "cart_upsell_heading",
+        "label": "Titre",
+        "default": "Ça pourrait aussi leur plaire"
+      },
+      {
+        "type": "collection",
+        "id": "cart_upsell_collection",
+        "label": "Collection des suggestions",
+        "info": "Vide : Tous nos cadeaux. Les produits déjà au panier ne sont jamais proposés."
+      },
+      {
+        "type": "range",
+        "id": "cart_upsell_max",
+        "label": "Nombre de suggestions",
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "default": 3
+      }
+    ]
+  }
+]

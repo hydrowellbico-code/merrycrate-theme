@@ -1,0 +1,37 @@
+{%- comment -%}
+  Suggestions de cadeaux dans le panier (tiroir et page panier).
+  Liste tous les produits de la collection choisie ; merrycrate.js masque ceux déjà au panier et n'en montre que settings.cart_upsell_max.
+  Ajout en un clic du premier lot disponible via /cart/add.js.
+{%- endcomment -%}
+{%- liquid
+  assign up_col = collections['mc-tous-nos-cadeaux']
+  if settings.cart_upsell_collection and settings.cart_upsell_collection != blank
+    assign up_col = settings.cart_upsell_collection
+    unless up_col.title
+      assign up_col = collections[settings.cart_upsell_collection]
+    endunless
+  endif
+  assign up_max = settings.cart_upsell_max | default: 3
+-%}
+{%- if settings.cart_upsell_enable and up_col.products.size > 0 -%}
+<div class="upsell" data-upsell data-upsell-max="{{ up_max }}" hidden>
+  <p class="upsell__title">{{ settings.cart_upsell_heading | default: 'Ça pourrait aussi leur plaire' | escape }}</p>
+  <ul class="upsell__list" role="list">
+    {%- for p in up_col.products limit: 24 -%}
+      {%- assign uv = p.selected_or_first_available_variant -%}
+      {%- if p.available and uv -%}
+      <li class="upsell__it" data-upsell-pid="{{ p.id }}" hidden>
+        <a href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+          {%- if p.featured_image -%}<img class="upsell__img" src="{{ p.featured_image | image_url: width: 160, height: 160, crop: 'center' }}" alt="" width="64" height="64" loading="lazy">{%- else -%}<span class="upsell__img"></span>{%- endif -%}
+        </a>
+        <div class="upsell__txt">
+          <a class="upsell__t" href="{{ p.url }}">{{ p.title | escape }}</a>
+          <span class="upsell__pr">{{ uv.price | money }}{%- if uv.compare_at_price > uv.price -%} <s>{{ uv.compare_at_price | money }}</s>{%- endif -%}</span>
+        </div>
+        <button type="button" class="upsell__add" data-upsell-add="{{ uv.id }}" aria-label="Ajouter {{ p.title | escape }} au panier">{% render 'icon', name: 'plus', size: 16, stroke: 2 %}<span>Ajouter</span></button>
+      </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</div>
+{%- endif -%}

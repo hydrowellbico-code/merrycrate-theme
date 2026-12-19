@@ -1,0 +1,32 @@
+{%- comment -%}
+  Rangée d'une catégorie : icône (métachamp custom.icon), titre, accroche, lien et N produits.
+  Paramètres : col (collection), max (4), show_empty (faux = la rangée est masquée si vide), anchor (vrai = id d'ancre).
+{%- endcomment -%}
+{%- liquid
+  assign lim = max | default: 4
+  assign cat_icon = col.metafields.custom.icon
+  assign count = col.products_count | default: col.products.size
+-%}
+{%- if count > 0 or show_empty -%}
+<div class="row{% if anchor %} ideas__cat{% endif %}"{% if anchor %} id="cat-{{ col.handle }}"{% endif %}>
+  <div class="row__head">
+    {%- capture row_ic -%}{% render 'icon', name: cat_icon, size: 24, stroke: 1.75 %}{%- endcapture -%}
+    {%- if row_ic != '' -%}<span class="row__emoji" aria-hidden="true">{{ row_ic }}</span>{%- endif -%}
+    <div class="row__text">
+      <h3 class="row__title"><a href="{{ col.url }}">{{ col.title | escape }}</a></h3>
+      {%- assign tagline = col.description | strip_html | strip -%}
+      {%- if tagline != '' -%}<p class="row__tag">{{ tagline | truncate: 140 }}</p>{%- endif -%}
+    </div>
+    <a class="link-arrow" href="{{ col.url }}">Voir la catégorie{% if count > 0 %} ({{ count }}){% endif %} {% render 'icon', name: 'arrow-right' %}</a>
+  </div>
+  {%- if count > 0 -%}
+    <ul class="grid" role="list">
+      {%- for p in col.products limit: lim -%}
+        <li>{% render 'product-card', product: p, show_cat: false %}</li>
+      {%- endfor -%}
+    </ul>
+  {%- else -%}
+    <div class="row__empty"><strong>Bientôt de nouvelles idées</strong>Cette catégorie se remplit pour Noël : revenez très vite.</div>
+  {%- endif -%}
+</div>
+{%- endif -%}

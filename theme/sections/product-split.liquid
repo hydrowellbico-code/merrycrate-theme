@@ -1,0 +1,63 @@
+{%- comment -%}
+  Blocs image/texte, données : product.metafields.custom.page.value.splits (image = n° de photo du produit, à partir de 1).
+  Médias en plus : custom.media.value.split_videos["n"] (vidéo à la place de la photo), split_skip["n"] = true (bloc masqué).
+  Rang impair : image à gauche, fond uni. Rang pair : texte à gauche, image à droite, fond teinté. Sur mobile l'image passe en premier.
+  Réglages : premier bloc affiché (start) et nombre de blocs (count, 0 = tous les suivants).
+{%- endcomment -%}
+{%- liquid
+  assign splits = product.metafields.custom.page.value.splits
+  assign md = product.metafields.custom.media.value
+  assign first = section.settings.start | default: 1
+  assign n = section.settings.count | default: 0
+  assign last = first
+  if n == 0
+    assign last = splits.size
+  else
+    assign last = first | plus: n | minus: 1
+  endif
+-%}
+{%- for sp in splits -%}
+  {%- assign k = forloop.index -%}
+  {%- assign kk = k | append: '' -%}
+  {%- if k >= first and k <= last and md.split_skip[kk] != true -%}
+    {%- liquid
+      assign has_text = false
+      if sp.heading and sp.heading != blank
+        assign has_text = true
+      endif
+      assign body_text = sp.html | strip_html | strip
+      if body_text != ''
+        assign has_text = true
+      endif
+      assign sv = md.split_videos[kk]
+      assign im = nil
+      if sp.image
+        assign ii = sp.image | minus: 1
+        assign im = product.images[ii]
+      endif
+      assign half = k | divided_by: 2 | times: 2
+      assign even = 1
+      if half == k
+        assign even = 0
+      endif
+    -%}
+    {%- if has_text or im or sv -%}
+      <section class="pp-sec{% if even == 0 %} pp-sky{% endif %}"><div class="pp-wrap pp-split{% if even == 0 %} rev{% endif %}{% unless im or sv %} noimg{% endunless %}">
+        {%- capture img_html -%}{%- if sv and sv != blank -%}<video class="pp-split__vid" src="{{ sv }}"{% if im %} poster="{{ im | image_url: width: 900 }}"{% endif %} muted loop playsinline preload="none" data-autoplay aria-label="{{ sp.heading | escape }}"></video>{%- elsif im -%}<img src="{{ im | image_url: width: 900 }}" alt="{{ im.alt | default: sp.heading | escape }}" loading="lazy" width="900" height="900">{%- endif -%}{%- endcapture -%}
+        {%- if even != 0 -%}{{ img_html }}{%- endif -%}
+        {%- if has_text -%}<div>{% if sp.heading and sp.heading != blank %}<h2>{{ sp.heading | escape }}</h2>{% endif %}{% if body_text != '' %}<div class="rte">{{ sp.html }}</div>{% endif %}</div>{%- endif -%}
+        {%- if even == 0 -%}{{ img_html }}{%- endif -%}
+      </div></section>
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{% schema %}
+{
+  "name": "Fiche : image et texte",
+  "settings": [
+    { "type": "number", "id": "start", "label": "Premier bloc affiché (1 = le premier)", "default": 1 },
+    { "type": "number", "id": "count", "label": "Nombre de blocs (0 = tous les suivants)", "default": 1 }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,43 @@
+{%- comment -%}
+  Slides vidéo (ou photos) en carrousel, données : product.metafields.custom.media.value.videos (ou .carousel)
+  { eyebrow, heading, lead, note, items: [{ src (mp4), poster, image, caption }] }
+  Les vidéos sont muettes, en boucle, lancées quand elles sont visibles.
+{%- endcomment -%}
+{%- assign key = section.settings.key | default: 'videos' -%}
+{%- assign v = product.metafields.custom.media.value[key] -%}
+{%- if v.items.size > 0 -%}
+<section class="pp-sec pp-vids{% if key == 'carousel' %} pp-sky pp-vids--photos{% endif %}"><div class="pp-wrap">
+  {%- if v.eyebrow and v.eyebrow != blank -%}<p class="pp-kick">{{ v.eyebrow | escape }}</p>{%- endif -%}
+  {%- if v.heading and v.heading != blank -%}<h2>{{ v.heading | escape }}</h2>{%- endif -%}
+  {%- if v.lead and v.lead != blank -%}<p class="lead">{{ v.lead | escape }}</p>{%- endif -%}
+  <div class="vids" data-vids>
+    <ul class="vids__track" role="list" data-vids-track>
+      {%- for it in v.items -%}
+        <li class="vids__it"><figure class="vids__fig">
+          {%- if it.src and it.src != blank -%}
+            <video class="vids__media" src="{{ it.src }}"{% if it.poster and it.poster != blank %} poster="{{ it.poster }}"{% endif %} muted loop playsinline preload="none" data-autoplay aria-label="{{ it.caption | default: v.heading | escape }}"></video>
+          {%- elsif it.image and it.image != blank -%}
+            <img class="vids__media" src="{{ it.image }}" alt="{{ it.caption | default: v.heading | escape }}" loading="lazy" width="600" height="900">
+          {%- endif -%}
+          {%- if it.caption and it.caption != blank -%}<figcaption class="vids__cap">{{ it.caption | escape }}</figcaption>{%- endif -%}
+        </figure></li>
+      {%- endfor -%}
+    </ul>
+    {%- if v.items.size > 1 -%}
+      <button type="button" class="vids__nav vids__nav--prev" data-vids-prev aria-label="Précédent">{% render 'icon', name: 'chevron-left' %}</button>
+      <button type="button" class="vids__nav vids__nav--next" data-vids-next aria-label="Suivant">{% render 'icon', name: 'chevron-right' %}</button>
+    {%- endif -%}
+  </div>
+  {%- if v.note and v.note != blank -%}<p class="vids__note">{{ v.note | escape }}</p>{%- endif -%}
+</div></section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Fiche : slides vidéo",
+  "settings": [
+    { "type": "select", "id": "key", "label": "Données affichées", "default": "videos",
+      "options": [ { "value": "videos", "label": "Slides vidéo (videos)" }, { "value": "carousel", "label": "Carrousel photos (carousel)" } ] }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,57 @@
+{%- liquid
+  assign menu = linklists['mc-main-menu']
+  assign parent = nil
+  for link in menu.links
+    if link.links.size > 0 and parent == nil
+      assign parent = link
+    endif
+  endfor
+-%}
+<div class="wrap">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><ol><li><a href="{{ routes.root_url | default: '/' }}">Accueil</a></li><li><span aria-current="page">{{ section.settings.heading | escape }}</span></li></ol></nav>
+  <div class="ideas__intro">
+    <h1>{{ section.settings.heading | escape }}</h1>
+    {%- if section.settings.text and section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+    {%- if parent -%}
+      <ul class="chips ideas__nav" role="list">
+        {%- for child in parent.links -%}
+          {%- liquid
+            assign child_handle = child.url | split: '?' | first | split: '/' | last
+            assign ccol = child.object
+            unless ccol.title
+              assign ccol = collections[child_handle]
+            endunless
+            assign c_icon = ccol.metafields.custom.icon
+          -%}{%- assign n_items = ccol.products_count | default: ccol.products.size -%}{%- unless n_items > 0 -%}{%- continue -%}{%- endunless -%}
+          <li><a href="#cat-{{ ccol.handle | default: child_handle }}">{% render 'icon', name: c_icon, size: 16 %}{{ child.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+  <div class="sec" style="--pt: 8px; --pb: 64px">
+    {%- if parent -%}
+      {%- for child in parent.links -%}
+        {%- liquid
+          assign ccol = child.object
+          unless ccol.title
+            assign child_handle = child.url | split: '?' | first | split: '/' | last
+            assign ccol = collections[child_handle]
+          endunless
+        -%}{%- assign n_items = ccol.products_count | default: ccol.products.size -%}{%- unless n_items > 0 -%}{%- continue -%}{%- endunless -%}
+        {%- if ccol.title -%}{% render 'category-row', col: ccol, max: section.settings.max_products, show_empty: false, anchor: true %}{%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Liste des catégories",
+  "class": "section-main-list-collections",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Nos idées cadeaux" },
+    { "type": "textarea", "id": "text", "label": "Texte", "default": "Toutes nos idées de Noël, rangées par catégorie. Choisissez un univers ou parcourez la page." },
+    { "type": "range", "id": "max_products", "label": "Produits par catégorie", "min": 2, "max": 12, "step": 1, "default": 8 }
+  ]
+}
+{% endschema %}

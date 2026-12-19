@@ -1,0 +1,116 @@
+{
+  "current": {
+    "color_pine": "#123b2c",
+    "color_pine_dark": "#0b281e",
+    "color_berry": "#b4162f",
+    "color_berry_dark": "#8a0f23",
+    "color_gold": "#d9a441",
+    "color_cream": "#fbf5ea",
+    "color_paper": "#fffdf8",
+    "color_ink": "#1f1a16",
+    "color_line": "#eadfcd",
+    "logo_width": 180,
+    "logo_width_mobile": 140,
+    "radius_button": 6,
+    "radius_card": 12,
+    "radius_box": 24,
+    "page_width": 1400,
+    "contact_email": "",
+    "social_instagram": "",
+    "social_facebook": "",
+    "social_tiktok": "",
+    "social_pinterest": "",
+    "social_youtube": "",
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "background": "pine-d",
+          "speed": 30,
+          "show_countdown": true,
+          "countdown_label": "Noël dans",
+          "done_text": "Joyeux Noël !"
+        },
+        "blocks": {
+          "msg-1": {
+            "type": "message",
+            "settings": {
+              "emoji": "gift",
+              "text": "Des idées cadeaux pour toute la famille",
+              "link": "/collections"
+            }
+          }
+        },
+        "block_order": [
+          "msg-1"
+        ]
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "menu": "mc-main-menu",
+          "mega_title": "Nos idées cadeaux",
+          "mega_text": "Tous nos cadeaux de Noël, rangés par catégorie.",
+          "mega_button": "Voir toutes les idées"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "padding_top": 32,
+          "padding_bottom": 20,
+          "branding": "Idées cadeaux de Noël",
+          "legal_menu": "mc-footer",
+          "show_scroll_top": true
+        },
+        "blocks": {
+          "footer-logo": {
+            "type": "image",
+            "settings": {
+              "width": 220,
+              "alignment": "center",
+              "span": 3,
+              "span_mobile": "2"
+            }
+          },
+          "footer-about": {
+            "type": "text",
+            "settings": {
+              "heading": "À propos",
+              "text": "<p>MerryCrate rassemble des idées cadeaux de Noël pour toute la famille : jouets, lumières, décorations, papeterie et petites trouvailles, rangées par catégorie.</p>",
+              "email": "",
+              "span": 3,
+              "span_mobile": "2"
+            }
+          },
+          "footer-signup": {
+            "type": "email_signup",
+            "settings": {
+              "heading": "Abonnez-vous à nos e-mails",
+              "text": "<p>Soyez parmi les premiers à découvrir nos nouvelles idées cadeaux et nos offres.</p>",
+              "placeholder": "Votre adresse e-mail",
+              "success": "Merci ! Votre inscription est bien enregistrée.",
+              "span": 3,
+              "span_mobile": "2"
+            }
+          }
+        },
+        "block_order": [
+          "footer-logo",
+          "footer-about",
+          "footer-signup"
+        ]
+      }
+    },
+    "force_country": "",
+    "cart_upsell_enable": true,
+    "cart_upsell_heading": "Ça pourrait aussi leur plaire",
+    "cart_upsell_max": 3
+  },
+  "presets": {
+    "MerryCrate": {
+      "color_pine": "#123b2c",
+      "color_berry": "#b4162f"
+    }
+  }
+}

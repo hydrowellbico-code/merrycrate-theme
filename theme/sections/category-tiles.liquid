@@ -1,0 +1,63 @@
+{%- comment -%} Tuiles catégories : blocs « collection » s'il y en a, sinon les sous-liens du méga-menu. {%- endcomment -%}
+{%- liquid
+  assign menu_handle = section.settings.menu.handle | default: section.settings.menu | default: 'mc-main-menu'
+  assign menu = linklists[menu_handle]
+  assign parent = nil
+  for link in menu.links
+    if link.links.size > 0 and parent == nil
+      assign parent = link
+    endif
+  endfor
+-%}
+<section class="sec" style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px">
+  <div class="wrap">
+    {%- if section.settings.heading and section.settings.heading != blank -%}
+      <div class="sec__head reveal">
+        <h2 class="sec__title">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.text and section.settings.text != blank -%}<p class="sec__sub">{{ section.settings.text | escape }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <ul class="cats" role="list">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign col = block.settings.collection
+            unless col.title
+              assign col = collections[block.settings.collection]
+            endunless
+          -%}{%- assign n_items = col.products_count | default: col.products.size -%}{%- unless n_items > 0 -%}{%- continue -%}{%- endunless -%}
+          {%- if col.title -%}<li {{ block.shopify_attributes }}>{% render 'category-tile', col: col, url: col.url, title: col.title %}</li>{%- endif -%}
+        {%- endfor -%}
+      {%- elsif parent -%}
+        {%- for child in parent.links -%}
+          {%- liquid
+            assign col = child.object
+            unless col.title
+              assign col_handle = child.url | split: '?' | first | split: '/' | last
+              assign col = collections[col_handle]
+            endunless
+          -%}{%- assign n_items = col.products_count | default: col.products.size -%}{%- unless n_items > 0 -%}{%- continue -%}{%- endunless -%}
+          <li>{% render 'category-tile', col: col, url: child.url, title: child.title %}</li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Tuiles catégories",
+  "class": "section-category-tiles",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Nos idées par catégorie" },
+    { "type": "textarea", "id": "text", "label": "Texte", "default": "Choisissez un univers et trouvez le cadeau qui fera plaisir." },
+    { "type": "link_list", "id": "menu", "label": "Menu source", "info": "Utilisé quand aucun bloc collection n'est ajouté : les sous-liens du méga-menu deviennent des tuiles." },
+    { "type": "range", "id": "padding_top", "label": "Marge haute", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Marge basse", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "blocks": [
+    { "type": "collection", "name": "Collection", "settings": [ { "type": "collection", "id": "collection", "label": "Collection" } ] }
+  ],
+  "presets": [ { "name": "Tuiles catégories" } ]
+}
+{% endschema %}

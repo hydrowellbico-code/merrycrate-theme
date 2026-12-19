@@ -1,0 +1,43 @@
+{%- comment -%}
+  Carte produit. Paramètres : product (obligatoire), show_cat (vrai par défaut), lazy (vrai par défaut).
+  Badge : tag « badge:… » + pastille « -xx% » si prix barré.
+{%- endcomment -%}
+{%- liquid
+  assign tag_badge = ''
+  for tag in product.tags
+    if tag contains 'badge:'
+      assign tag_badge = tag | remove: 'badge:' | strip
+    endif
+  endfor
+  assign save = 0
+  if product.compare_at_price and product.compare_at_price > product.price
+    assign half_cmp = product.compare_at_price | divided_by: 2
+    assign save = product.compare_at_price | minus: product.price | times: 100 | plus: half_cmp | divided_by: product.compare_at_price
+  endif
+  assign img2 = nil
+  if product.images.size > 1
+    assign img2 = product.images[1]
+  endif
+-%}
+<article class="card">
+  <a class="card__img" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_image -%}
+      <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="600" height="600" {% unless lazy == false %}loading="lazy"{% endunless %}>
+      {%- if img2 -%}<img src="{{ img2 | image_url: width: 600 }}" alt="" width="600" height="600" loading="lazy">{%- endif -%}
+    {%- else -%}
+      <span class="card__ph" aria-hidden="true">{% render 'icon', name: 'gift', size: 44, stroke: 1.5 %}</span>
+    {%- endif -%}
+    <span class="card__badges">
+      {%- if save > 0 -%}<span class="badge">-{{ save }}%</span>{%- endif -%}
+      {%- if tag_badge != '' -%}<span class="badge badge--gold">{{ tag_badge | escape }}</span>{%- endif -%}
+    </span>
+  </a>
+  <div class="card__body">
+    {%- unless show_cat == false -%}{%- if product.type and product.type != blank -%}<span class="card__cat">{{ product.type | escape }}</span>{%- endif -%}{%- endunless -%}
+    <a class="card__title" href="{{ product.url }}">{{ product.title | escape }}</a>
+    <div class="price">
+      <span class="price__now">{{ product.price | money }}</span>
+      {%- if save > 0 -%}<s class="price__was"><span class="sr">Prix habituel </span>{{ product.compare_at_price | money }}</s>{%- endif -%}
+    </div>
+  </div>
+</article>

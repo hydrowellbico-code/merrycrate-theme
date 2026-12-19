@@ -1,0 +1,31 @@
+{%- comment -%} FAQ : partie « Questions fréquentes » de la description, découpée sur <h4>. {%- endcomment -%}
+{%- liquid
+  assign parts = product.description | split: '<h3>'
+  assign faq_body = ''
+  for part in parts offset: 1
+    assign seg = part | split: '</h3>'
+    assign h = seg.first | strip
+    if h == 'Questions fréquentes' and seg.size > 1
+      assign faq_body = seg.last
+    endif
+  endfor
+  assign items = faq_body | split: '<h4>'
+-%}
+{%- if faq_body contains '<h4>' -%}
+<section class="pp-sec"><div class="pp-wrap">
+  {%- if section.settings.heading and section.settings.heading != blank -%}<h2>{{ section.settings.heading | escape }}</h2>{%- endif -%}
+  <div class="pp-faq pp-acc">
+    {%- for item in items -%}
+      {%- assign qa = item | split: '</h4>' -%}
+      {%- if qa.size > 1 -%}<details><summary>{{ qa.first | strip }}</summary><div class="b rte">{{ qa.last }}</div></details>{%- endif -%}
+    {%- endfor -%}
+  </div>
+</div></section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Fiche : FAQ",
+  "settings": [ { "type": "text", "id": "heading", "label": "Titre", "info": "Vide : titre masqué." } ]
+}
+{% endschema %}

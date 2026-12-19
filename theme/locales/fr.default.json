@@ -1,0 +1,26 @@
+{
+  "general": {
+    "skip_to_content": "Aller au contenu",
+    "menu": "Menu",
+    "close": "Fermer",
+    "search": "Rechercher",
+    "cart": "Panier"
+  },
+  "products": {
+    "add_to_cart": "Ajouter au panier",
+    "sold_out": "Épuisé",
+    "unavailable": "Indisponible"
+  },
+  "cart": {
+    "title": "Votre panier",
+    "empty": "Votre panier est vide.",
+    "subtotal": "Sous-total",
+    "checkout": "Passer commande"
+  },
+  "newsletter": {
+    "success": "Merci ! Votre inscription est bien enregistrée."
+  },
+  "contact": {
+    "success": "Merci ! Votre message a bien été envoyé."
+  }
+}

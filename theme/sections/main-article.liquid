@@ -1,0 +1,12 @@
+<article class="wrap wrap--narrow simple">
+  <nav class="crumbs" aria-label="Fil d'Ariane" style="padding:0 0 16px"><ol><li><a href="{{ routes.root_url | default: '/' }}">Accueil</a></li>{% if blog.title %}<li><a href="{{ blog.url }}">{{ blog.title | escape }}</a></li>{% endif %}<li><span aria-current="page">{{ article.title | escape }}</span></li></ol></nav>
+  <h1 class="simple__title">{{ article.title | escape }}</h1>
+  <p class="post__meta" style="margin-bottom:24px">{{ article.published_at | date: '%d/%m/%Y' }}</p>
+  {%- if article.image -%}<div class="article__img"><img src="{{ article.image | image_url: width: 1400 }}" alt="{{ article.image.alt | default: article.title | escape }}" width="1400" height="933"></div>{%- endif -%}
+  <div class="rte">{{ article.content }}</div>
+  <p style="margin-top:40px"><a class="link-arrow" href="{{ blog.url | default: '/blogs/news' }}">{% render 'icon', name: 'chevron-left' %} Retour au blog</a></p>
+</article>
+
+{% schema %}
+{ "name": "Article", "class": "section-main-article", "settings": [] }
+{% endschema %}

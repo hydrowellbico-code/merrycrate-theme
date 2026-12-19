@@ -1,0 +1,24 @@
+{%- comment -%} Tuile catégorie : image du premier produit (ou de la collection), icône Lucide (métachamp custom.icon), titre, nombre d'idées. Paramètres : col, url, title. {%- endcomment -%}
+{%- liquid
+  assign cat_icon = col.metafields.custom.icon
+  assign first = col.products.first
+  assign img = nil
+  if first.featured_image
+    assign img = first.featured_image
+  elsif col.image
+    assign img = col.image
+  endif
+  assign n = col.products_count | default: 0
+-%}
+<a class="cat reveal" href="{{ url }}">
+  <span class="cat__media">
+    {%- if img -%}
+      <img src="{{ img | image_url: width: 600, height: 600, crop: 'center' }}" alt="" width="600" height="600" loading="lazy">
+    {%- else -%}
+      <span class="cat__ph" aria-hidden="true">{%- capture ph_ic -%}{% render 'icon', name: cat_icon, size: 56, stroke: 1.5 %}{%- endcapture -%}{%- if ph_ic != '' -%}{{ ph_ic }}{%- else -%}{% render 'icon', name: 'gift', size: 56, stroke: 1.5 %}{%- endif -%}</span>
+    {%- endif -%}
+    {%- if img -%}{%- capture cat_ic -%}{% render 'icon', name: cat_icon, size: 20 %}{%- endcapture -%}{%- if cat_ic != '' -%}<span class="cat__emoji" aria-hidden="true">{{ cat_ic }}</span>{%- endif -%}{%- endif -%}
+  </span>
+  <h3 class="cat__title">{{ title | escape }}</h3>
+  <p class="cat__n">{% if n == 0 %}Bientôt de nouvelles idées{% elsif n == 1 %}1 idée cadeau{% else %}{{ n }} idées cadeaux{% endif %}</p>
+</a>

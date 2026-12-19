@@ -1,0 +1,20 @@
+{%- comment -%} Tableau comparatif (fond sombre), données : product.metafields.custom.page.value.compare. {%- endcomment -%}
+{%- assign cp = product.metafields.custom.page.value.compare -%}
+{%- if cp.rows.size > 0 -%}
+<section class="pp-sec pp-cmp"><div class="pp-wrap">
+  {%- if cp.heading and cp.heading != blank -%}<h2>{{ cp.heading | escape }}</h2>{%- endif -%}
+  {%- if cp.lead and cp.lead != blank -%}<p class="lead">{{ cp.lead | escape }}</p>{%- endif -%}
+  {%- capture ic_yes -%}{% render 'icon', name: 'check', size: 22, stroke: 3 %}{%- endcapture -%}
+  {%- capture ic_no -%}{% render 'icon', name: 'x', size: 22, stroke: 3 %}{%- endcapture -%}
+  <div class="pp-table" role="table">
+    <div class="r h" role="row"><div role="columnheader"></div><div role="columnheader">{{ cp.us_label | escape }}</div><div role="columnheader">{{ cp.them_label | escape }}</div></div>
+    {%- for row in cp.rows -%}
+      <div class="r" role="row"><div role="cell">{{ row.label | escape }}</div>{% if row.us %}<div class="y" role="cell" aria-label="Oui">{{ ic_yes }}</div>{% else %}<div class="x" role="cell" aria-label="Non">{{ ic_no }}</div>{% endif %}{% if row.them %}<div class="y" role="cell" aria-label="Oui">{{ ic_yes }}</div>{% else %}<div class="x" role="cell" aria-label="Non">{{ ic_no }}</div>{% endif %}</div>
+    {%- endfor -%}
+  </div>
+</div></section>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Fiche : comparatif", "settings": [] }
+{% endschema %}

@@ -1,0 +1,20 @@
+<div class="wrap nf">
+  <span class="nf__big" aria-hidden="true">404</span>
+  <h1>{{ section.settings.heading | default: 'Page introuvable' | escape }}</h1>
+  <p>{{ section.settings.text | escape }}</p>
+  <div class="nf__ctas">
+    <a class="btn btn--berry" href="{{ routes.collections_url | default: '/collections' }}">Nos idées cadeaux</a>
+    <a class="btn btn--outline" href="{{ routes.root_url | default: '/' }}">Retour à l'accueil</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page 404",
+  "class": "section-main-404",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Page introuvable" },
+    { "type": "textarea", "id": "text", "label": "Texte", "default": "Ce lien s'est perdu sous le sapin. Retrouvez nos idées cadeaux ou revenez à l'accueil." }
+  ]
+}
+{% endschema %}

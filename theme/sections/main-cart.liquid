@@ -1,0 +1,58 @@
+<div class="wrap cartpage">
+  <h1 class="cartpage__title">{{ section.settings.heading | default: 'Votre panier' | escape }}</h1>
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url | default: '/cart' }}" method="post" id="CartForm" class="cartpage__grid" data-cart-form>
+      <div>
+        <ul class="cart-lines" role="list" style="list-style:none;margin:0;padding:0">
+          {%- for item in cart.items -%}
+            {%- liquid
+              assign item_title = item.product.title | default: item.title
+              assign vt = item.variant.title
+            -%}
+            <li class="cline">
+              <a href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                {%- if item.image -%}<img class="cline__img" src="{{ item.image | image_url: width: 200, height: 200, crop: 'center' }}" alt="" width="96" height="96" loading="lazy">{%- else -%}<span class="cline__img cline__ph">{% render 'icon', name: 'gift', size: 32, stroke: 1.5 %}</span>{%- endif -%}
+              </a>
+              <div>
+                <a class="cd__t" href="{{ item.url }}">{{ item_title | escape }}</a>
+                {%- if vt and vt != blank and vt != 'Default Title' -%}<span class="cd__v">{{ vt | escape }}</span>{%- endif -%}
+                <div class="cline__qty">
+                  <label class="sr" for="Qty-{{ forloop.index }}">Quantité pour {{ item_title | escape }}</label>
+                  <input class="input" id="Qty-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" data-line-qty>
+                  <button type="button" class="cd__rm" data-line-remove aria-label="Retirer {{ item_title | escape }} du panier">Retirer</button>
+                </div>
+              </div>
+              <div class="cd__pr">
+                {{ item.final_line_price | money }}
+                {%- if item.original_line_price > item.final_line_price -%}<s>{{ item.original_line_price | money }}</s>{%- endif -%}
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div style="margin-top:16px"><button type="submit" name="update" class="btn btn--outline btn--small">Mettre à jour le panier</button></div>
+        {% render 'cart-upsell' %}
+      </div>
+      <aside class="sumbox" aria-label="Récapitulatif">
+        <div class="cd__sub"><span>Sous-total</span><span>{{ cart.total_price | money }}</span></div>
+        <p class="cd__note">Frais d'expédition calculés au paiement.</p>
+        <button type="submit" name="checkout" class="btn btn--berry btn--block">Passer commande</button>
+        <a class="cd__cont" href="{{ routes.collections_url | default: '/collections' }}">Continuer mes achats</a>
+      </aside>
+    </form>
+  {%- else -%}
+    <div class="empty">
+      <div class="empty__ic" aria-hidden="true">{% render 'icon', name: 'shopping-bag', size: 44, stroke: 1.5 %}</div>
+      <h2>Votre panier est vide</h2>
+      <p>Parcourez nos idées cadeaux de Noël et trouvez de quoi faire plaisir.</p>
+      <a class="btn btn--berry" href="{{ routes.collections_url | default: '/collections' }}">Voir nos idées cadeaux</a>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Panier",
+  "class": "section-main-cart",
+  "settings": [ { "type": "text", "id": "heading", "label": "Titre", "default": "Votre panier" } ]
+}
+{% endschema %}

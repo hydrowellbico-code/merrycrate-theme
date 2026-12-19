@@ -1,0 +1,110 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "trust-1": {
+          "type": "trust",
+          "settings": {
+            "icon": "truck",
+            "text": "Livraison offerte"
+          }
+        },
+        "trust-2": {
+          "type": "trust",
+          "settings": {
+            "icon": "shield-check",
+            "text": "Garantie 90 jours"
+          }
+        },
+        "trust-3": {
+          "type": "trust",
+          "settings": {
+            "icon": "lock",
+            "text": "Paiement sécurisé"
+          }
+        }
+      },
+      "block_order": [
+        "trust-1",
+        "trust-2",
+        "trust-3"
+      ],
+      "settings": {
+        "bundles_heading": "",
+        "button_label": "Ajouter au panier",
+        "pay_text": "Visa · Mastercard · Amex · Apple Pay · Google Pay · Shop Pay",
+        "open_first": true,
+        "sticky_bar": true,
+        "button_icon": "shopping-bag"
+      }
+    },
+    "steps": {
+      "type": "product-steps",
+      "settings": {}
+    },
+    "split-1": {
+      "type": "product-split",
+      "settings": {
+        "start": 1,
+        "count": 1
+      }
+    },
+    "split-2": {
+      "type": "product-split",
+      "settings": {
+        "start": 2,
+        "count": 0
+      }
+    },
+    "compare": {
+      "type": "product-compare",
+      "settings": {}
+    },
+    "marquee": {
+      "type": "product-marquee",
+      "settings": {}
+    },
+    "faq": {
+      "type": "product-faq",
+      "settings": {
+        "heading": "Questions fréquentes"
+      }
+    },
+    "reviews": {
+      "type": "product-reviews",
+      "settings": {
+        "heading": "Avis clients"
+      }
+    },
+    "before-after": {
+      "type": "product-before-after",
+      "settings": {}
+    },
+    "videos": {
+      "type": "product-videos",
+      "settings": {
+        "key": "videos"
+      }
+    },
+    "carousel": {
+      "type": "product-videos",
+      "settings": {
+        "key": "carousel"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "steps",
+    "split-1",
+    "before-after",
+    "split-2",
+    "videos",
+    "carousel",
+    "compare",
+    "marquee",
+    "reviews",
+    "faq"
+  ]
+}

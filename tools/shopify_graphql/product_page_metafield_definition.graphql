@@ -1,0 +1,16 @@
+# Admin API (not run by any tool). Run once, BEFORE importing shopify-import/products.csv.
+# Product metafield custom.page (JSON): data of the product page (steps, image/text blocks, comparison, marquee,
+# rating text, per-variant tag / show_save). The CSV column "Page produit (product.metafields.custom.page)" fills it.
+mutation ProductPageDefinition {
+  metafieldDefinitionCreate(definition: {
+    name: "Page produit"
+    namespace: "custom"
+    key: "page"
+    type: "json"
+    ownerType: PRODUCT
+    access: { storefront: PUBLIC_READ }
+  }) {
+    createdDefinition { id namespace key }
+    userErrors { field message }
+  }
+}

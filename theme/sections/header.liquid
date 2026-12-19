@@ -1,0 +1,150 @@
+{%- liquid
+  assign menu_handle = section.settings.menu.handle | default: section.settings.menu | default: 'mc-main-menu'
+  assign menu = linklists[menu_handle]
+-%}
+<header class="head" data-header>
+  <div class="wrap head__in">
+    <div class="head__start">
+      <button type="button" class="iconbtn" data-drawer-open="MenuDrawer" aria-controls="MenuDrawer" aria-expanded="false" aria-label="Ouvrir le menu">{% render 'icon', name: 'menu' %}</button>
+    </div>
+    {%- if template.name == 'index' -%}<h1 class="logo-h">{%- else -%}<div class="logo-h">{%- endif -%}
+    <a class="logo" href="{{ routes.root_url | default: '/' }}"{% if template.name == 'index' %} aria-current="page"{% endif %}>
+      {%- render 'logo' -%}
+      {%- unless settings.logo and settings.logo != blank -%}<span class="sr">{{ shop.name | escape }}</span>{%- endunless -%}
+    </a>
+    {%- if template.name == 'index' -%}</h1>{%- else -%}</div>{%- endif -%}
+
+    <nav class="nav" aria-label="Navigation principale">
+      <ul class="nav__list" role="list">
+        {%- for link in menu.links -%}
+          {%- if link.links.size > 0 -%}
+            <li class="nav__item nav__item--mega" data-mega-item>
+              <a class="nav__link" href="{{ link.url }}" aria-haspopup="true" aria-expanded="false" aria-controls="MegaMenu" data-mega-toggle{% if request.path == link.url %} aria-current="page"{% endif %}>
+                {{- link.title | escape -}}
+                {%- render 'icon', name: 'chevron-down' -%}
+              </a>
+            </li>
+          {%- else -%}
+            <li class="nav__item"><a class="nav__link" href="{{ link.url }}"{% if request.path == link.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="head__icons">
+      <a class="iconbtn" href="{{ routes.search_url | default: '/search' }}">{% render 'icon', name: 'search' %}<span class="sr">Rechercher</span></a>
+      <a class="iconbtn" href="{{ routes.cart_url | default: '/cart' }}" data-cart-open aria-controls="CartDrawer" aria-haspopup="dialog">
+        {%- render 'icon', name: 'cart' -%}
+        <span class="sr">Panier</span>
+        <span class="cartcount" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+
+  {%- for link in menu.links -%}
+    {%- if link.links.size > 0 -%}
+      <div class="mega" id="MegaMenu" data-mega>
+        <div class="mega__panel">
+          <div class="mega__in">
+            <div class="mega__intro">
+              <div>
+                <p class="sec__title">{{ section.settings.mega_title | default: link.title | escape }}</p>
+                {%- if section.settings.mega_text and section.settings.mega_text != blank -%}<p>{{ section.settings.mega_text | escape }}</p>{%- endif -%}
+              </div>
+              <a class="btn btn--pine btn--small" href="{{ link.url }}">{{ section.settings.mega_button | default: 'Voir toutes les idées' | escape }}</a>
+            </div>
+            <div class="mega__grid">
+              {%- for child in link.links -%}
+                {%- liquid
+                  assign col = child.object
+                  unless col.title
+                    assign col_handle = child.url | split: '?' | first | split: '/' | last
+                    assign col = collections[col_handle]
+                  endunless
+                -%}{%- assign n_items = col.products_count | default: col.products.size -%}{%- unless n_items > 0 -%}{%- continue -%}{%- endunless -%}
+                <div class="mega__cat">
+                  <p class="mega__cat-head">
+                    {%- capture cat_ic -%}{% render 'icon', name: col.metafields.custom.icon, size: 18 %}{%- endcapture -%}
+                    {%- if cat_ic != '' -%}<span class="mega__ic" aria-hidden="true">{{ cat_ic }}</span>{%- endif -%}
+                    <a href="{{ child.url }}">{{ child.title | escape }}</a>
+                    {%- if col.title -%}<span class="mega__count">{{ col.products_count }}</span>{%- endif -%}
+                  </p>
+                  {%- if col.products_count > 0 -%}
+                    <ul class="mega__items" role="list">
+                      {%- for p in col.products limit: 3 -%}
+                        <li><a class="mega__item" href="{{ p.url }}">
+                          {%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 120, height: 120, crop: 'center' }}" alt="" width="48" height="48" loading="lazy">{%- else -%}<span class="mega__ph"></span>{%- endif -%}
+                          <span>{{ p.title | escape }}<em>{{ p.price | money }}</em></span>
+                        </a></li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- else -%}
+                    <p class="mega__empty">Bientôt de nouvelles idées</p>
+                  {%- endif -%}
+                  <a class="mega__more" href="{{ child.url }}">Voir la catégorie</a>
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+</header>
+
+<div class="drawer drawer--left" id="MenuDrawer" data-drawer aria-hidden="true">
+  <div class="drawer__bg" data-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="MenuDrawerTitle" tabindex="-1">
+    <div class="drawer__head">
+      <p class="drawer__title" id="MenuDrawerTitle">Menu</p>
+      <button type="button" class="iconbtn" data-close aria-label="Fermer le menu">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <nav class="drawer__body" aria-label="Navigation principale">
+      <ul class="mnav__list" role="list">
+        {%- for link in menu.links -%}
+          {%- if link.links.size > 0 -%}
+            <li>
+              <details open>
+                <summary class="mnav__link">{{ link.title | escape }}{% render 'icon', name: 'chevron-down' %}</summary>
+                <ul class="mnav__cats" role="list">
+                  {%- for child in link.links -%}
+                    {%- liquid
+                      assign col = child.object
+                      unless col.title
+                        assign col_handle = child.url | split: '?' | first | split: '/' | last
+                        assign col = collections[col_handle]
+                      endunless
+                      assign cat_icon = col.metafields.custom.icon
+                    -%}{%- assign n_items = col.products_count | default: col.products.size -%}{%- unless n_items > 0 -%}{%- continue -%}{%- endunless -%}
+                    <li><a href="{{ child.url }}">
+                      <span class="mnav__emoji" aria-hidden="true">{% render 'icon', name: cat_icon, size: 16 %}</span>
+                      {{ child.title | escape }}
+                      {%- if col.title -%}<small>{{ col.products_count }}</small>{%- endif -%}
+                    </a></li>
+                  {%- endfor -%}
+                  <li><a href="{{ link.url }}"><span class="mnav__emoji" aria-hidden="true">{% render 'icon', name: 'tree-pine', size: 16 %}</span>Toutes nos idées</a></li>
+                </ul>
+              </details>
+            </li>
+          {%- else -%}
+            <li><a class="mnav__link" href="{{ link.url }}"{% if request.path == link.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </nav>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "En-tête",
+  "class": "header-section",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Le lien qui a des sous-liens (vers des collections) devient le méga-menu." },
+    { "type": "header", "content": "Méga-menu" },
+    { "type": "text", "id": "mega_title", "label": "Titre", "default": "Nos idées cadeaux" },
+    { "type": "textarea", "id": "mega_text", "label": "Texte", "default": "Tous nos cadeaux de Noël, rangés par catégorie." },
+    { "type": "text", "id": "mega_button", "label": "Bouton", "default": "Voir toutes les idées" }
+  ]
+}
+{% endschema %}

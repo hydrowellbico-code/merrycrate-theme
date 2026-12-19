@@ -1,0 +1,240 @@
+{%- comment -%}
+  Fiche produit, bloc d'achat : structure exacte de la fiche DoodlePuff (référence de mise en page, CONTRACT.md addendum).
+  Galerie (flèches, compteur n / N, vignettes) + colonne : note (page.rating_text), H1, prix, intro + puces,
+  titre des formules, cartes variantes (extras page.variants : tag, show_save), options en plus (blocs), bouton,
+  tuiles de confiance (blocs), ligne de paiement, accordéons (parties <h3> de la description, sauf la FAQ).
+  Aucun texte par défaut : un réglage vide ou une donnée absente = élément non affiché.
+{%- endcomment -%}
+{%- liquid
+  assign pg = product.metafields.custom.page.value
+  assign current = product.selected_or_first_available_variant
+  if product.selected_variant == nil and pg.default_variant and pg.default_variant != blank
+    for dv in product.variants
+      if dv.title == pg.default_variant and dv.available
+        assign current = dv
+      endif
+    endfor
+  endif
+  assign save = 0
+  if current.compare_at_price and current.compare_at_price > current.price
+    assign half_cmp = current.compare_at_price | divided_by: 2
+    assign save = current.compare_at_price | minus: current.price | times: 100 | plus: half_cmp | divided_by: current.compare_at_price
+  endif
+  assign parts = product.description | split: '<h3>'
+  assign intro = parts.first
+  assign intro_text = intro | strip_html | strip
+  assign btn_label = section.settings.button_label | default: 'Ajouter au panier'
+  assign btn_icon = section.settings.button_icon
+  assign trust = section.blocks | where: 'type', 'trust'
+-%}
+<section class="pp-main" data-pp data-product-id="{{ product.id }}">
+  {%- liquid
+    assign gv = product.metafields.custom.media.value.gallery_video
+    assign gv_at = 0
+    assign n_media = product.images.size
+    if gv and gv.src != blank and product.images.size > 0
+      assign gv_at = gv.after | default: 1
+      assign n_media = n_media | plus: 1
+    endif
+  -%}
+  <div class="pp-gal" data-pp-gal>
+    <div class="pp-gwrap">
+      {%- if product.images.size > 0 -%}
+        <div class="pp-slides" data-pp-slides>
+          {%- for img in product.images -%}
+            <img src="{{ img | image_url: width: 1100 }}" alt="{{ img.alt | default: product.title | escape }}" width="1100" height="1100"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+            {%- if forloop.index == gv_at -%}<video class="pp-slide-vid" src="{{ gv.src }}"{% if gv.poster != blank %} poster="{{ gv.poster }}"{% endif %} muted loop playsinline preload="none" data-autoplay aria-label="Vidéo : {{ product.title | escape }}"></video>{%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <div class="pp-slides"><span class="pp-ph" aria-hidden="true"></span></div>
+      {%- endif -%}
+      {%- if n_media > 1 -%}
+        <button class="pp-arr l" type="button" data-dir="-1" aria-label="Photo précédente">{% render 'icon', name: 'chevron-left' %}</button>
+        <button class="pp-arr r" type="button" data-dir="1" aria-label="Photo suivante">{% render 'icon', name: 'chevron-right' %}</button>
+        <div class="pp-count" aria-hidden="true"><span data-pp-idx>1</span> / {{ n_media }}</div>
+      {%- endif -%}
+    </div>
+    {%- if n_media > 1 -%}
+      <div class="pp-thumbs" data-pp-thumbs>
+        {%- assign ti = 0 -%}
+        {%- for img in product.images -%}<button type="button" class="{% if forloop.first %}on{% endif %}" data-i="{{ ti }}" aria-label="Afficher la photo {{ forloop.index }}"><img src="{{ img | image_url: width: 160, height: 160, crop: 'center' }}" alt="" width="72" height="72" loading="lazy"></button>{%- assign ti = ti | plus: 1 -%}{%- if forloop.index == gv_at -%}<button type="button" class="pp-th-vid" data-i="{{ ti }}" aria-label="Afficher la vidéo"><img src="{{ gv.poster | default: '' }}" alt="" width="72" height="72" loading="lazy"><span class="pp-play" aria-hidden="true"></span></button>{%- assign ti = ti | plus: 1 -%}{%- endif -%}{%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="pp-info">
+    {%- if pg.rating_text and pg.rating_text != blank -%}
+      <div class="pp-rate"><span class="pp-stars" aria-hidden="true">{%- for i in (1..5) -%}{% render 'icon', name: 'star', size: 17, fill: true, stroke: 1.5 %}{%- endfor -%}</span><span>{{ pg.rating_text | escape }}</span></div>
+    {%- endif -%}
+    {%- for block in section.blocks -%}{%- if block.type == '@app' -%}<div class="pp-appbadge" {{ block.shopify_attributes }}>{% render block %}</div>{%- endif -%}{%- endfor -%}
+    <h1>{{ product.title | escape }}</h1>
+    <div class="pp-price">
+      <span class="now" data-pp-price>{{ current.price | money }}</span>
+      <s data-pp-cmp{% if save == 0 %} hidden{% endif %}>{% if save > 0 %}{{ current.compare_at_price | money }}{% endif %}</s>
+      <span class="pp-save" data-pp-save{% if save == 0 %} hidden{% endif %}>-{{ save }} %</span>
+    </div>
+    {%- if intro_text != '' -%}<div class="pp-sub rte">{{ intro }}</div>{%- endif -%}
+
+    {%- unless product.has_only_default_variant -%}
+      {%- liquid
+        assign b_head = section.settings.bundles_heading
+        if pg.bundle_heading and pg.bundle_heading != blank
+          assign b_head = pg.bundle_heading
+        endif
+      -%}
+      {%- if b_head and b_head != blank -%}
+        <div class="pp-bhead"><span>{{ b_head | escape }}</span></div>
+      {%- endif -%}
+      <div class="pp-bundles" role="radiogroup" aria-label="{{ product.options.first | escape }}">
+        {%- for v in product.variants -%}
+          {%- liquid
+            assign v_pct = 0
+            assign v_off = 0
+            if v.compare_at_price and v.compare_at_price > v.price
+              assign v_off = v.compare_at_price | minus: v.price
+              assign half_cmp = v.compare_at_price | divided_by: 2
+    assign v_pct = v_off | times: 100 | plus: half_cmp | divided_by: v.compare_at_price
+            endif
+            assign vx_tag = ''
+            assign vx_save = false
+            assign vx_sub = ''
+            for x in pg.variants
+              if x.title == v.title
+                assign vx_tag = x.tag | default: ''
+                assign vx_save = x.show_save
+                assign vx_sub = x.subtitle | default: ''
+              endif
+            endfor
+            assign v_img = ''
+            if v.featured_image
+              for img in product.images
+                if img.src == v.featured_image.src
+                  assign v_img = forloop.index0
+                endif
+              endfor
+            endif
+          -%}
+          <div class="pp-b{% if v.id == current.id %} on{% endif %}{% unless v.available %} off{% endunless %}" role="radio" tabindex="0" aria-checked="{% if v.id == current.id %}true{% else %}false{% endif %}"{% unless v.available %} aria-disabled="true"{% endunless %}
+            data-id="{{ v.id }}" data-price="{{ v.price | money }}" data-cmp="{% if v_pct > 0 %}{{ v.compare_at_price | money }}{% endif %}" data-pct="{{ v_pct }}" data-available="{% if v.available %}1{% else %}0{% endif %}" data-img="{{ v_img }}">
+            <div class="pp-bt">
+              {%- if vx_tag != '' -%}<span class="pp-btag">{{ vx_tag | escape }}</span>{%- endif -%}
+              <span class="pp-rad" aria-hidden="true"></span>
+              <div class="pp-bn">
+                <div class="t">{{ v.title | escape }}{% if vx_save and v_off > 0 %}<span class="pp-bsave">{% if pg.save_style == 'percent' %}-{{ v_pct }} %{% else %}-{{ v_off | money_without_trailing_zeros }}{% endif %}</span>{% endif %}</div>
+                {%- if vx_sub != '' -%}<div class="s">{{ vx_sub | escape }}</div>{%- elsif v_pct > 0 -%}<div class="s">Vous économisez {{ v_pct }} %</div>{%- endif -%}
+              </div>
+              <div class="p">{{ v.price | money }}{% if v_pct > 0 %}<s>{{ v.compare_at_price | money }}</s>{% endif %}</div>
+            </div>
+            <div class="pp-bslot"></div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endunless -%}
+
+    {%- capture adds -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'addon' -%}
+          {%- assign ap = block.settings.product -%}
+          {%- unless ap.title -%}{%- assign ap = all_products[block.settings.product] -%}{%- endunless -%}
+          {%- if ap.title -%}
+            {%- assign av = ap.selected_or_first_available_variant -%}
+            <label class="pp-add" {{ block.shopify_attributes }}>
+              <input type="checkbox" class="pp-addon" value="{{ av.id }}">
+              {%- capture add_ic -%}{% render 'icon', name: block.settings.icon, size: 22 %}{%- endcapture -%}
+              {%- if add_ic != '' -%}<span class="pp-add__ic" aria-hidden="true">{{ add_ic }}</span>{%- endif -%}
+              <span class="nm">{{ block.settings.title | default: ap.title | escape }}{% if block.settings.text and block.settings.text != blank %}<small>{{ block.settings.text | escape }}</small>{% endif %}</span>
+              <span class="pr">{{ av.price | money }}</span>
+            </label>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- assign adds_check = adds | strip -%}
+    {%- if adds_check != '' -%}<div class="pp-adds" data-pp-adds>{{ adds }}</div>{%- endif -%}
+
+    {% form 'product', product, id: 'product-form', class: 'pp-form' %}
+      <input type="hidden" name="id" value="{{ current.id }}" data-pp-id>
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" name="add" class="pp-btn" data-pp-btn{% unless current.available %} disabled{% endunless %}>{% if btn_icon == 'shopping-bag' or btn_icon == 'shopping-cart' %}{% render 'icon', name: btn_icon, size: 20, cls: 'pp-btn__ico' %}{% endif %}<span data-pp-label data-label="{{ btn_label | escape }}">{% if current.available %}{{ btn_label | escape }}{% else %}Épuisé{% endif %}</span>{% if btn_icon == 'arrow-right' %}{% render 'icon', name: 'arrow-right', size: 20, cls: 'pp-btn__ico pp-btn__ico--after' %}{% endif %}</button>
+      <p class="pp-msg" data-pp-msg role="status" aria-live="polite"></p>
+    {% endform %}
+
+    {%- assign trust_n = 0 -%}
+    {%- capture trust_html -%}
+      {%- for block in trust -%}
+        {%- if block.settings.text and block.settings.text != blank -%}
+          {%- assign trust_n = trust_n | plus: 1 -%}
+          {%- capture tr_ic -%}{% render 'icon', name: block.settings.icon, size: 22 %}{%- endcapture -%}
+          <div {{ block.shopify_attributes }}>{% if tr_ic != '' %}<b class="pp-trust__ic" aria-hidden="true">{{ tr_ic }}</b>{% endif %}{{ block.settings.text | escape }}</div>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if trust_n > 0 -%}<div class="pp-trust">{{ trust_html }}</div>{%- endif -%}
+    {%- if section.settings.pay_text and section.settings.pay_text != blank -%}<div class="pp-pay">{{ section.settings.pay_text | escape }}</div>{%- endif -%}
+
+    {%- if parts.size > 1 -%}
+      {%- assign acc_n = 0 -%}
+      {%- capture acc_html -%}
+        {%- for part in parts offset: 1 -%}
+          {%- assign seg = part | split: '</h3>' -%}
+          {%- assign h = seg.first | strip -%}
+          {%- assign body = '' -%}
+          {%- if seg.size > 1 -%}{%- assign body = seg.last -%}{%- endif -%}
+          {%- if h != '' and h != 'Questions fréquentes' -%}
+            <details{% if acc_n == 0 and section.settings.open_first %} open{% endif %}><summary>{{ h }}</summary><div class="b rte">{{ body }}</div></details>
+            {%- assign acc_n = acc_n | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if acc_n > 0 -%}<div class="pp-acc">{{ acc_html }}</div>{%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{%- if section.settings.sticky_bar -%}
+  <div class="pp-sticky" data-pp-sticky aria-hidden="true">
+    <div><div class="t">{{ product.title | escape }}</div><div class="pp"><span data-pp-price>{{ current.price | money }}</span><s data-pp-cmp{% if save == 0 %} hidden{% endif %}>{% if save > 0 %}{{ current.compare_at_price | money }}{% endif %}</s></div></div>
+    <button type="submit" form="product-form" class="pp-btn" data-pp-sbtn tabindex="-1"{% unless current.available %} disabled{% endunless %}>{{ btn_label | escape }}</button>
+  </div>
+{%- endif -%}
+
+<script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Product","name":{{ product.title | json }},"brand":{"@type":"Brand","name":{{ product.vendor | default: shop.name | json }}},{% if product.featured_image %}"image":{{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | json }},{% endif %}"offers":{"@type":"Offer","priceCurrency":{{ cart.currency.iso_code | default: shop.currency | json }},"price":{{ current.price | divided_by: 100.0 | json }},"availability":"https://schema.org/{% if current.available %}InStock{% else %}OutOfStock{% endif %}","url":{{ shop.url | append: product.url | json }}}}
+</script>
+
+{% schema %}
+{
+  "name": "Fiche produit",
+  "class": "section-main-product",
+  "settings": [
+    { "type": "text", "id": "bundles_heading", "label": "Titre au-dessus des formules", "info": "Vide : titre masqué." },
+    { "type": "text", "id": "button_label", "label": "Texte du bouton d'achat" },
+    { "type": "select", "id": "button_icon", "label": "Icône du bouton d'achat", "info": "Sac et chariot : devant le texte. Flèche : après le texte.", "options": [
+      { "value": "none", "label": "Aucune" }, { "value": "shopping-bag", "label": "Sac" }, { "value": "arrow-right", "label": "Flèche (après le texte)" }, { "value": "shopping-cart", "label": "Chariot" }
+    ], "default": "shopping-bag" },
+    { "type": "text", "id": "pay_text", "label": "Ligne des moyens de paiement", "info": "Vide : ligne masquée." },
+    { "type": "checkbox", "id": "open_first", "label": "Ouvrir le premier accordéon", "default": true },
+    { "type": "checkbox", "id": "sticky_bar", "label": "Barre d'achat collante", "default": true }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "addon", "name": "Option en plus", "limit": 3, "settings": [
+      { "type": "product", "id": "product", "label": "Produit", "info": "Sans produit choisi, l'option n'est pas affichée. Sa première variante est ajoutée au panier si la case est cochée." },
+      { "type": "select", "id": "icon", "label": "Icône", "options": [
+        { "value": "none", "label": "Aucune" }, { "value": "gift", "label": "Cadeau" }, { "value": "shield-check", "label": "Bouclier" }, { "value": "package-check", "label": "Colis vérifié" },
+        { "value": "truck", "label": "Camion" }, { "value": "sparkles", "label": "Étincelles" }, { "value": "rotate-ccw", "label": "Retour" }, { "value": "headset", "label": "Casque (service client)" }, { "value": "heart", "label": "Cœur" }
+      ], "default": "gift" },
+      { "type": "text", "id": "title", "label": "Titre", "info": "Vide : titre du produit." },
+      { "type": "text", "id": "text", "label": "Texte" }
+    ] },
+    { "type": "trust", "name": "Tuile de confiance", "limit": 3, "settings": [
+      { "type": "select", "id": "icon", "label": "Icône", "info": "Aucune : tuile sans icône.", "options": [
+        { "value": "none", "label": "Aucune" }, { "value": "truck", "label": "Camion (livraison)" }, { "value": "shield-check", "label": "Bouclier (garantie)" }, { "value": "lock", "label": "Cadenas (paiement)" },
+        { "value": "rotate-ccw", "label": "Retour" }, { "value": "headset", "label": "Casque (service client)" }, { "value": "gift", "label": "Cadeau" }, { "value": "credit-card", "label": "Carte bancaire" }, { "value": "package-check", "label": "Colis vérifié" }
+      ], "default": "truck" },
+      { "type": "text", "id": "text", "label": "Texte", "info": "Vide : tuile masquée." }
+    ] }
+  ]
+}
+{% endschema %}

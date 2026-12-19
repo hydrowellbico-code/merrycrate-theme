@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_pine | default: '#123b2c' }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- if settings.favicon and settings.favicon != blank -%}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">{%- endif -%}
+  <title>{{ page_title }}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}</title>
+  {%- if page_description and page_description != blank -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+  <meta property="og:site_name" content="{{ shop.name | escape }}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:locale" content="fr_FR">
+  {%- if template.name == 'product' and product.featured_image -%}<meta property="og:type" content="product"><meta property="og:image" content="https:{{ product.featured_image | image_url: width: 1200 }}">{%- else -%}<meta property="og:type" content="website">{%- endif -%}
+  <link rel="preload" href="{{ 'poppins-latin-400.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ 'poppins-latin-800.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+  {{ 'merrycrate.css' | asset_url | stylesheet_tag }}
+  <style>
+    :root{
+      --pine:{{ settings.color_pine | default: '#123b2c' }};--pine-d:{{ settings.color_pine_dark | default: '#0b281e' }};
+      --berry:{{ settings.color_berry | default: '#b4162f' }};--berry-d:{{ settings.color_berry_dark | default: '#8a0f23' }};
+      --cream:{{ settings.color_cream | default: '#fbf5ea' }};--paper:{{ settings.color_paper | default: '#fffdf8' }};
+      --gold:{{ settings.color_gold | default: '#d9a441' }};--ink:{{ settings.color_ink | default: '#1f1a16' }};--line:{{ settings.color_line | default: '#eadfcd' }};
+      --r-btn:{{ settings.radius_button | default: 6 }}px;--r-input:{{ settings.radius_button | default: 6 }}px;--r-card:{{ settings.radius_card | default: 12 }}px;--r-box:{{ settings.radius_box | default: 24 }}px;
+      --page:{{ settings.page_width | default: 1400 }}px;
+      --logo-w:{{ settings.logo_width | default: 180 }}px;--logo-w-m:{{ settings.logo_width_mobile | default: 140 }}px;
+    }
+  </style>
+  <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
+  <script src="{{ 'merrycrate.js' | asset_url }}" defer></script>
+  {{ content_for_header }}
+</head>
+<body class="template-{{ template.name }}{% if template.name == 'product' %} has-sticky{% endif %}">
+  <a class="skip btn btn--pine" href="#MainContent">Aller au contenu</a>
+  {% section 'announcement-bar' %}
+  {% section 'header' %}
+  <main id="MainContent" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+  {% section 'footer' %}
+  {% render 'cart-drawer' %}
+  <script>window.MerryCrate={moneyFormat:{{ shop.money_format | json }},cartUrl:{{ routes.cart_url | default: '/cart' | json }},cartCount:{{ cart.item_count | default: 0 }}};</script>
+  {%- assign fc = settings.force_country | strip | upcase -%}
+  {%- if fc and fc != blank and localization.country.iso_code != fc -%}
+  <script>(function(){if(sessionStorage.getItem('mcFc'))return;sessionStorage.setItem('mcFc','1');var b=new URLSearchParams({form_type:'localization',_method:'put',country_code:{{ fc | json }},return_to:location.pathname+location.search});fetch({{ routes.root_url | append: 'localization' | replace: '//', '/' | json }},{method:'POST',body:b,credentials:'same-origin'}).then(function(){location.reload();});})();</script>
+  {%- endif -%}
+</body>
+</html>

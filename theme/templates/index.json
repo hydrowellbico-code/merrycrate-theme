@@ -1,0 +1,224 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Votre boutique de Noël",
+        "title": "Des cadeaux qui",
+        "title_accent": "font briller Noël",
+        "text": "Jouets, lumières, déco, papeterie et idées malines : trouvez le cadeau parfait pour chacun, rangé par catégorie.",
+        "button_label": "Nos idées cadeaux",
+        "button_link": "/collections",
+        "button2_label": "Voir tous les cadeaux",
+        "button2_link": "/collections/mc-tous-nos-cadeaux",
+        "show_ribbon": true,
+        "collection": "mc-tous-nos-cadeaux"
+      },
+      "blocks": {
+        "badge-1": {
+          "type": "badge",
+          "settings": {
+            "icon": "gift",
+            "text": "Idées pour|toute la famille"
+          }
+        },
+        "badge-2": {
+          "type": "badge",
+          "settings": {
+            "icon": "tree",
+            "text": "Cadeaux rangés|par catégorie"
+          }
+        },
+        "badge-3": {
+          "type": "badge",
+          "settings": {
+            "icon": "lock",
+            "text": "Paiement|sécurisé"
+          }
+        }
+      },
+      "block_order": [
+        "badge-1",
+        "badge-2",
+        "badge-3"
+      ]
+    },
+    "marquee": {
+      "type": "marquee",
+      "settings": {
+        "label": "Nos engagements",
+        "duration": 37.5,
+        "size": 18,
+        "separator": "star"
+      },
+      "blocks": {
+        "m-1": {
+          "type": "item",
+          "settings": {
+            "text": "Idées cadeaux de Noël"
+          }
+        },
+        "m-2": {
+          "type": "item",
+          "settings": {
+            "text": "Paiement sécurisé"
+          }
+        },
+        "m-3": {
+          "type": "item",
+          "settings": {
+            "text": "Suivi de commande par e-mail"
+          }
+        },
+        "m-4": {
+          "type": "item",
+          "settings": {
+            "text": "Service client par e-mail"
+          }
+        }
+      },
+      "block_order": [
+        "m-1",
+        "m-2",
+        "m-3",
+        "m-4"
+      ]
+    },
+    "categories": {
+      "type": "category-tiles",
+      "settings": {
+        "heading": "Nos idées par catégorie",
+        "text": "Choisissez un univers et trouvez le cadeau qui fera plaisir.",
+        "menu": "mc-main-menu",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "coups-de-coeur": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Les coups de cœur de Noël",
+        "text": "Notre sélection d'idées cadeaux pour gâter petits et grands.",
+        "max_products": 8,
+        "columns": 4,
+        "button_label": "Voir tous les cadeaux",
+        "anchor": "coups-de-coeur",
+        "cream": false,
+        "padding_top": 40,
+        "padding_bottom": 52,
+        "collection": "mc-tous-nos-cadeaux"
+      }
+    },
+    "countdown": {
+      "type": "countdown",
+      "settings": {
+        "heading": "Noël arrive à grands pas",
+        "text": "Prenez de l'avance : vos idées cadeaux vous attendent.",
+        "done_text": "Joyeux Noël !",
+        "button_label": "Trouver un cadeau",
+        "button_link": "/collections",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "rows": {
+      "type": "category-rows",
+      "settings": {
+        "heading": "Toutes nos idées, catégorie par catégorie",
+        "text": "",
+        "menu": "mc-main-menu",
+        "max_products": 4,
+        "hide_empty": true,
+        "cream": false,
+        "padding_top": 52,
+        "padding_bottom": 40
+      }
+    },
+    "image-text": {
+      "type": "image-with-text",
+      "settings": {
+        "layout": "image_first",
+        "heading": "Le bon cadeau, sans chercher des heures",
+        "text": "<p>Nos idées sont rangées par univers : <strong>jouets, lumières, déco, papeterie, loisirs créatifs</strong> et bien plus. Choisissez une catégorie et laissez-vous guider.</p>",
+        "button_label": "Découvrir",
+        "button_link": "/collections",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "collection": "mc-tous-nos-cadeaux"
+      }
+    },
+    "perks": {
+      "type": "perks",
+      "settings": {
+        "heading": "Commandez l'esprit tranquille",
+        "text": "",
+        "cream": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "p-1": {
+          "type": "perk",
+          "settings": {
+            "icon": "lock",
+            "title": "Paiement sécurisé",
+            "text": "Le règlement se fait sur une page de paiement sécurisée."
+          }
+        },
+        "p-2": {
+          "type": "perk",
+          "settings": {
+            "icon": "mail",
+            "title": "Suivi de commande par e-mail",
+            "text": "Les informations de suivi de votre commande vous sont envoyées par e-mail."
+          }
+        },
+        "p-3": {
+          "type": "perk",
+          "settings": {
+            "icon": "chat",
+            "title": "Service client par e-mail",
+            "text": "Une question sur un cadeau ? Écrivez-nous depuis la page Contact."
+          }
+        },
+        "p-4": {
+          "type": "perk",
+          "settings": {
+            "icon": "gift",
+            "title": "Idées triées par catégorie",
+            "text": "Jouets, lumières, déco, papeterie… trouvez vite le bon cadeau."
+          }
+        }
+      },
+      "block_order": [
+        "p-1",
+        "p-2",
+        "p-3",
+        "p-4"
+      ]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Recevez nos idées cadeaux",
+        "text": "<p>Nouveautés de Noël et offres du moment, directement dans votre boîte mail.</p>",
+        "button_label": "S'abonner",
+        "success": "Merci ! Votre inscription est bien enregistrée.",
+        "boxed": false,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "categories",
+    "coups-de-coeur",
+    "countdown",
+    "rows",
+    "image-text",
+    "perks",
+    "newsletter"
+  ]
+}

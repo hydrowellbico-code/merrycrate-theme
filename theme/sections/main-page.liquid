@@ -1,0 +1,9 @@
+<div class="wrap wrap--narrow simple">
+  <nav class="crumbs" aria-label="Fil d'Ariane" style="padding:0 0 16px"><ol><li><a href="{{ routes.root_url | default: '/' }}">Accueil</a></li><li><span aria-current="page">{{ page.title | escape }}</span></li></ol></nav>
+  <h1 class="simple__title">{{ page.title | escape }}</h1>
+  {%- if page.content and page.content != blank -%}<div class="rte">{{ page.content }}</div>{%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Page", "class": "section-main-page", "settings": [] }
+{% endschema %}

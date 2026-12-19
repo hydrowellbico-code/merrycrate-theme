@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "empty_title": "Bientôt de nouvelles idées",
+        "empty_text": "Cette catégorie se remplit pour Noël. En attendant, découvrez nos autres idées cadeaux."
+      }
+    }
+  },
+  "order": ["main"]
+}

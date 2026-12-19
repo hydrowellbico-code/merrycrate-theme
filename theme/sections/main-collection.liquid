@@ -1,0 +1,133 @@
+{%- liquid
+  assign cat_icon = collection.metafields.custom.icon
+  assign menu = linklists['mc-main-menu']
+  assign parent = nil
+  for link in menu.links
+    if link.links.size > 0 and parent == nil
+      assign parent = link
+    endif
+  endfor
+  assign sort = collection.sort_by | default: 'manual'
+  assign desc = collection.description | strip_html | strip
+-%}
+<div class="colhead">
+  <div class="wrap colhead__in">
+    <nav class="crumbs" aria-label="Fil d'Ariane">
+      <ol>
+        <li><a href="{{ routes.root_url | default: '/' }}">Accueil</a></li>
+        <li><a href="{{ routes.collections_url | default: '/collections' }}">{{ parent.title | default: 'Nos idées cadeaux' | escape }}</a></li>
+        <li><span aria-current="page">{{ collection.title | escape }}</span></li>
+      </ol>
+    </nav>
+    <div class="colhead__row">
+      {%- capture head_ic -%}{% render 'icon', name: cat_icon, size: 32, stroke: 1.75 %}{%- endcapture -%}
+      {%- if head_ic != '' -%}<span class="colhead__emoji" aria-hidden="true">{{ head_ic }}</span>{%- endif -%}
+      <div>
+        <h1 class="colhead__title">{{ collection.title | escape }}</h1>
+        {%- if desc != '' -%}<div class="colhead__desc">{{ collection.description }}</div>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  {%- if parent -%}
+    <nav aria-label="Catégories">
+      <ul class="chips" role="list">
+        <li><a href="{{ parent.url }}">Toutes les idées</a></li>
+        {%- for child in parent.links -%}
+          {%- liquid
+            assign child_handle = child.url | split: '?' | first | split: '/' | last
+            assign ccol = child.object
+            unless ccol.title
+              assign ccol = collections[child_handle]
+            endunless
+            assign c_icon = ccol.metafields.custom.icon
+          -%}{%- assign n_items = ccol.products_count | default: ccol.products.size -%}{%- unless n_items > 0 -%}{%- continue -%}{%- endunless -%}
+          <li><a href="{{ child.url }}"{% if child_handle == collection.handle %} aria-current="page"{% endif %}>{% render 'icon', name: c_icon, size: 16 %}{{ child.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+
+  {%- comment -%}
+    MerryCrate DEMO isolation: an "mc-" collection lists its own products; /collections/all lists the MerryCrate
+    collection (tag merrycrate); any other collection of the host store only shows products tagged merrycrate.
+  {%- endcomment -%}
+  {%- liquid
+    assign col_prefix = collection.handle | truncate: 3, ''
+    assign src = collection
+    assign filter_tag = false
+    if collection.handle == 'all'
+      assign all_mc = collections['mc-tous-nos-cadeaux']
+      if all_mc.title
+        assign src = all_mc
+      else
+        assign filter_tag = true
+      endif
+    elsif col_prefix != 'mc-'
+      assign filter_tag = true
+    endif
+  -%}
+  {% paginate src.products by 24 %}
+    {%- liquid
+      assign shown = 0
+      for p in src.products
+        if filter_tag == false or p.tags contains 'merrycrate'
+          assign shown = shown | plus: 1
+        endif
+      endfor
+      assign n_total = src.products_count
+      if filter_tag
+        assign n_total = shown
+      endif
+    -%}
+    <div class="toolbar">
+      <p>{% if n_total == 1 %}1 idée cadeau{% else %}{{ n_total }} idées cadeaux{% endif %}</p>
+      {%- if n_total > 1 -%}
+        <div class="toolbar__sort">
+          <label for="SortBy">Trier par</label>
+          <select class="select" id="SortBy" data-sort-select>
+            <option value="manual"{% if sort == 'manual' %} selected{% endif %}>Sélection MerryCrate</option>
+            <option value="best-selling"{% if sort == 'best-selling' %} selected{% endif %}>Meilleures ventes</option>
+            <option value="title-ascending"{% if sort == 'title-ascending' %} selected{% endif %}>Alphabétique, A-Z</option>
+            <option value="title-descending"{% if sort == 'title-descending' %} selected{% endif %}>Alphabétique, Z-A</option>
+            <option value="price-ascending"{% if sort == 'price-ascending' %} selected{% endif %}>Prix croissant</option>
+            <option value="price-descending"{% if sort == 'price-descending' %} selected{% endif %}>Prix décroissant</option>
+            <option value="created-descending"{% if sort == 'created-descending' %} selected{% endif %}>Nouveautés</option>
+          </select>
+        </div>
+      {%- endif -%}
+    </div>
+    {%- if shown > 0 -%}
+      <ul class="grid" role="list">
+        {%- for p in src.products -%}
+          {%- if filter_tag == false or p.tags contains 'merrycrate' -%}
+            <li>{% render 'product-card', product: p, show_cat: false %}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      {%- unless filter_tag -%}{%- render 'pagination', paginate: paginate -%}{%- endunless -%}
+    {%- else -%}
+      <div class="empty">
+        <div class="empty__ic" aria-hidden="true">{%- if head_ic != '' -%}{% render 'icon', name: cat_icon, size: 44, stroke: 1.5 %}{%- else -%}{% render 'icon', name: 'tree-pine', size: 44, stroke: 1.5 %}{%- endif -%}</div>
+        <h2>{{ section.settings.empty_title | default: 'Bientôt de nouvelles idées' | escape }}</h2>
+        <p>{{ section.settings.empty_text | escape }}</p>
+        <a class="btn btn--pine" href="{{ parent.url | default: '/collections' }}">Voir toutes nos idées</a>
+      </div>
+    {%- endif -%}
+  {% endpaginate %}
+  <div style="height:clamp(40px,6vw,64px)"></div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection",
+  "class": "section-main-collection",
+  "settings": [
+    { "type": "paragraph", "content": "L'icône (nom Lucide) vient du métachamp de collection custom.icon. Les puces de catégories viennent du menu principal." },
+    { "type": "text", "id": "empty_title", "label": "Titre si vide", "default": "Bientôt de nouvelles idées" },
+    { "type": "textarea", "id": "empty_text", "label": "Texte si vide", "default": "Cette catégorie se remplit pour Noël. En attendant, découvrez nos autres idées cadeaux." }
+  ]
+}
+{% endschema %}

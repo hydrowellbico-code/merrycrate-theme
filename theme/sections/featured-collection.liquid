@@ -1,0 +1,51 @@
+{%- liquid
+  assign col = collections['mc-tous-nos-cadeaux']
+  if section.settings.collection and section.settings.collection != blank
+    assign col = section.settings.collection
+    unless col.title
+      assign col = collections[section.settings.collection]
+    endunless
+  endif
+  assign btn_link = section.settings.button_link | default: col.url | default: '/collections/mc-tous-nos-cadeaux'
+-%}
+<section class="sec{% if section.settings.cream %} sec--cream{% endif %}" id="{{ section.settings.anchor | default: section.id }}" style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px">
+  <div class="wrap">
+    <div class="sec__head reveal">
+      <h2 class="sec__title">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text and section.settings.text != blank -%}<p class="sec__sub">{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    {%- if col.products.size > 0 -%}
+      <ul class="grid" role="list" style="--cols: {{ section.settings.columns }}">
+        {%- for p in col.products limit: section.settings.max_products -%}
+          <li class="reveal">{% render 'product-card', product: p %}</li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <div class="empty"><div class="empty__ic" aria-hidden="true">{% render 'icon', name: 'tree-pine', size: 44, stroke: 1.5 %}</div><h2>Bientôt de nouvelles idées</h2><p>Nos coups de cœur arrivent très vite.</p></div>
+    {%- endif -%}
+    {%- if section.settings.button_label and section.settings.button_label != blank -%}
+      <div class="sec__cta"><a class="btn btn--pine" href="{{ btn_link }}">{{ section.settings.button_label | escape }}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Grille de produits",
+  "class": "section-featured-collection",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Les coups de cœur de Noël" },
+    { "type": "textarea", "id": "text", "label": "Texte", "default": "Notre sélection d'idées cadeaux pour gâter petits et grands." },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Vide : tous les produits." },
+    { "type": "range", "id": "max_products", "label": "Nombre de produits", "min": 2, "max": 16, "step": 1, "default": 8 },
+    { "type": "range", "id": "columns", "label": "Colonnes (ordinateur)", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "text", "id": "button_label", "label": "Bouton", "default": "Voir tous les cadeaux" },
+    { "type": "url", "id": "button_link", "label": "Lien du bouton", "info": "Vide : la collection." },
+    { "type": "text", "id": "anchor", "label": "Ancre (id)", "default": "coups-de-coeur" },
+    { "type": "checkbox", "id": "cream", "label": "Fond crème", "default": false },
+    { "type": "range", "id": "padding_top", "label": "Marge haute", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Marge basse", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "presets": [ { "name": "Grille de produits" } ]
+}
+{% endschema %}

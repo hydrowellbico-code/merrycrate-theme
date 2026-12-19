@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": { "type": "main-page", "settings": {} },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Écrivez-nous",
+        "text": "<p>Une question sur un cadeau ou sur votre commande ? Envoyez-nous un message : nous vous répondons par e-mail.</p>",
+        "button_label": "Envoyer",
+        "success": "Merci ! Votre message a bien été envoyé. Nous vous répondrons par e-mail.",
+        "padding_top": 0,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": ["main", "form"]
+}

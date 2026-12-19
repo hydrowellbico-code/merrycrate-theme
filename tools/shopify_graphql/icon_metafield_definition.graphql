@@ -1,0 +1,14 @@
+# Admin API (not run by any tool). Run once, before collection_create.graphql.
+mutation IcôneDefinition {
+  metafieldDefinitionCreate(definition: {
+    name: "Icône"
+    namespace: "custom"
+    key: "icon"
+    type: "single_line_text_field"
+    ownerType: COLLECTION
+    access: { storefront: PUBLIC_READ }
+  }) {
+    createdDefinition { id namespace key }
+    userErrors { field message }
+  }
+}

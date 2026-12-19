@@ -1,0 +1,34 @@
+<section class="marquee-sec" style="--marquee-duration: {{ section.settings.duration }}s; --marquee-size: {{ section.settings.size }}px" aria-label="{{ section.settings.label | default: 'Bandeau' | escape }}">
+  <div class="marquee">
+    {%- for copy in (1..2) -%}
+      <ul class="marquee__track" role="list"{% if forloop.last %} aria-hidden="true"{% endif %}>
+        {%- for rep in (1..3) -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.text and block.settings.text != blank -%}
+            <li class="marquee__item"{% if rep > 1 %} aria-hidden="true"{% endif %} {% if forloop.parentloop.first and copy == 1 %}{{ block.shopify_attributes }}{% endif %}><span>{{ block.settings.text | escape }}</span><span class="marquee__sep" aria-hidden="true">{% render 'icon', name: section.settings.separator %}</span></li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      </ul>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bandeau défilant",
+  "class": "section-marquee",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Nom (accessibilité)" },
+    { "type": "range", "id": "duration", "label": "Durée d'un tour", "min": 10, "max": 80, "step": 2.5, "unit": "s", "default": 37.5 },
+    { "type": "range", "id": "size", "label": "Taille du texte", "min": 12, "max": 32, "step": 1, "unit": "px", "default": 18 },
+    { "type": "select", "id": "separator", "label": "Séparateur", "options": [
+      { "value": "star", "label": "Étoile" }, { "value": "snowflake", "label": "Flocon" }, { "value": "sparkle", "label": "Étincelle" }, { "value": "tree", "label": "Sapin" }
+    ], "default": "star" }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Texte", "settings": [ { "type": "text", "id": "text", "label": "Texte" } ] }
+  ],
+  "presets": [ { "name": "Bandeau défilant", "blocks": [ { "type": "item" } ] } ]
+}
+{% endschema %}

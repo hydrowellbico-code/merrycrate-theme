@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "settings": {
+        "heading": "Nos idées cadeaux",
+        "text": "Toutes nos idées de Noël, rangées par catégorie. Choisissez un univers ou parcourez la page.",
+        "max_products": 8
+      }
+    }
+  },
+  "order": ["main"]
+}

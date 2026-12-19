@@ -1,0 +1,163 @@
+{%- comment -%}
+  Pied de page : structure reprise à l'identique de la référence (grille 12 colonnes ≥ 990 px, blocs « span 3 »,
+  2 colonnes sur mobile, barre du bas avec copyright + liens légaux, bouton retour en haut), couleurs MerryCrate.
+{%- endcomment -%}
+{%- liquid
+  assign legal_handle = section.settings.legal_menu.handle | default: section.settings.legal_menu | default: 'mc-footer'
+  assign legal = linklists[legal_handle]
+  assign has_social = false
+  if settings.social_instagram and settings.social_instagram != blank
+    assign has_social = true
+  endif
+  if settings.social_facebook and settings.social_facebook != blank
+    assign has_social = true
+  endif
+  if settings.social_tiktok and settings.social_tiktok != blank
+    assign has_social = true
+  endif
+  if settings.social_pinterest and settings.social_pinterest != blank
+    assign has_social = true
+  endif
+  if settings.social_youtube and settings.social_youtube != blank
+    assign has_social = true
+  endif
+-%}
+<footer class="footer" style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px">
+  <div class="wrap">
+    {%- if section.blocks.size > 0 -%}
+    <div class="footer__blocks">
+      {%- for block in section.blocks -%}
+        <div class="footer__block footer__block--{{ block.type }} reveal" style="--span: {{ block.settings.span | default: 3 }}; --span-mobile: {{ block.settings.span_mobile | default: 2 }}" {{ block.shopify_attributes }}>
+          {%- case block.type -%}
+            {%- when 'image' -%}
+              <div class="footer__image footer__image--{{ block.settings.alignment | default: 'center' }}" style="--image-width: {{ block.settings.width | default: 220 }}px">
+                {%- if block.settings.image and block.settings.image != blank -%}
+                  <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.image.alt | default: shop.name | escape }}" width="{{ block.settings.image.width | default: 600 }}" height="{{ block.settings.image.height | default: 150 }}" loading="lazy">
+                {%- else -%}
+                  <a class="footer__wordmark" href="{{ routes.root_url | default: '/' }}">{% render 'logo' %}<span class="sr">{{ shop.name | escape }}</span></a>
+                {%- endif -%}
+              </div>
+            {%- when 'text' -%}
+              {%- if block.settings.heading and block.settings.heading != blank -%}<h2 class="footer__heading">{{ block.settings.heading | escape }}</h2>{%- endif -%}
+              <div class="footer__text rte">
+                {{- block.settings.text -}}
+                {%- if block.settings.email and block.settings.email != blank -%}<p><a href="mailto:{{ block.settings.email }}">{{ block.settings.email }}</a></p>{%- endif -%}
+              </div>
+            {%- when 'link_list' -%}
+              {%- liquid
+                assign bl_handle = block.settings.menu.handle | default: block.settings.menu | default: 'mc-footer'
+                assign bl = linklists[bl_handle]
+              -%}
+              {%- if block.settings.heading and block.settings.heading != blank -%}<h2 class="footer__heading">{{ block.settings.heading | escape }}</h2>{%- endif -%}
+              <ul class="footer__links" role="list">
+                {%- for link in bl.links -%}
+                  <li><a class="footer__link" href="{{ link.url }}"{% if request.path == link.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- when 'email_signup' -%}
+              {%- if block.settings.heading and block.settings.heading != blank -%}<h2 class="footer__heading">{{ block.settings.heading | escape }}</h2>{%- endif -%}
+              {%- if block.settings.text and block.settings.text != blank -%}<div class="footer__text rte">{{ block.settings.text }}</div>{%- endif -%}
+              {% form 'customer', id: 'footer-newsletter', class: 'footer__newsletter' %}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <div class="footer__newsletter-field">
+                  <label class="sr" for="FooterNewsletterEmail">E-mail</label>
+                  <input class="footer__newsletter-input" id="FooterNewsletterEmail" type="email" name="contact[email]" placeholder="{{ block.settings.placeholder | default: 'Votre adresse e-mail' | escape }}" autocomplete="email" autocapitalize="off" autocorrect="off" required>
+                  <button class="footer__newsletter-arrow" type="submit" aria-label="S'abonner">{% render 'icon', name: 'arrow-right' %}</button>
+                </div>
+                <p class="footer__ok" data-news-ok role="status" hidden>{{ block.settings.success | default: 'Merci ! Votre inscription est bien enregistrée.' | escape }}</p>
+              {% endform %}
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+
+    {%- if has_social -%}
+      <div class="footer__middle">
+        <ul class="footer__social" role="list">
+          {%- if settings.social_instagram and settings.social_instagram != blank -%}<li><a class="footer__social-link" href="{{ settings.social_instagram }}" target="_blank" rel="noopener">{% render 'icon', name: 'instagram' %}<span class="sr">Instagram</span></a></li>{%- endif -%}
+          {%- if settings.social_facebook and settings.social_facebook != blank -%}<li><a class="footer__social-link" href="{{ settings.social_facebook }}" target="_blank" rel="noopener">{% render 'icon', name: 'facebook' %}<span class="sr">Facebook</span></a></li>{%- endif -%}
+          {%- if settings.social_tiktok and settings.social_tiktok != blank -%}<li><a class="footer__social-link" href="{{ settings.social_tiktok }}" target="_blank" rel="noopener">{% render 'icon', name: 'tiktok' %}<span class="sr">TikTok</span></a></li>{%- endif -%}
+          {%- if settings.social_pinterest and settings.social_pinterest != blank -%}<li><a class="footer__social-link" href="{{ settings.social_pinterest }}" target="_blank" rel="noopener">{% render 'icon', name: 'pinterest' %}<span class="sr">Pinterest</span></a></li>{%- endif -%}
+          {%- if settings.social_youtube and settings.social_youtube != blank -%}<li><a class="footer__social-link" href="{{ settings.social_youtube }}" target="_blank" rel="noopener">{% render 'icon', name: 'youtube' %}<span class="sr">YouTube</span></a></li>{%- endif -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    <div class="footer__bottom">
+      <div class="footer__legal">
+        <p class="footer__copyright">
+          © {{ 'now' | date: '%Y' }}, <a href="{{ routes.root_url | default: '/' }}">{{ shop.name | escape }}</a>
+          {%- if section.settings.branding and section.settings.branding != blank -%}<span class="footer__branding"> · {{ section.settings.branding | escape }}</span>{%- endif -%}
+        </p>
+        {%- if legal.links.size > 0 -%}
+          <nav aria-label="Informations légales">
+            <ul class="footer__policies" role="list">
+              {%- for link in legal.links -%}<li><a class="footer__policy-link" href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+            </ul>
+          </nav>
+        {%- elsif shop.policies.size > 0 -%}
+          <nav aria-label="Politiques">
+            <ul class="footer__policies" role="list">
+              {%- for policy in shop.policies -%}<li><a class="footer__policy-link" href="{{ policy.url }}">{{ policy.title | escape }}</a></li>{%- endfor -%}
+            </ul>
+          </nav>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{%- if section.settings.show_scroll_top -%}
+<div class="scroll-top" data-scroll-top>
+  <button type="button" class="scroll-top__button" aria-label="Retour en haut de la page" tabindex="-1">{% render 'icon', name: 'arrow-up' %}</button>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Pied de page",
+  "class": "footer-section",
+  "settings": [
+    { "type": "range", "id": "padding_top", "label": "Marge haute", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_bottom", "label": "Marge basse", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 20 },
+    { "type": "header", "content": "Barre du bas" },
+    { "type": "text", "id": "branding", "label": "Texte après le copyright", "default": "Idées cadeaux de Noël" },
+    { "type": "link_list", "id": "legal_menu", "label": "Menu des liens légaux", "info": "Sans menu, les politiques de la boutique sont affichées." },
+    { "type": "paragraph", "content": "Les réseaux sociaux se règlent dans Paramètres du thème > Réseaux sociaux : seuls les liens remplis sont affichés." },
+    { "type": "checkbox", "id": "show_scroll_top", "label": "Bouton « Retour en haut »", "default": true }
+  ],
+  "blocks": [
+    { "type": "image", "name": "Logo / image", "limit": 2, "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image", "info": "Vide : le logo MerryCrate est affiché." },
+      { "type": "range", "id": "width", "label": "Largeur", "min": 80, "max": 400, "step": 10, "unit": "px", "default": 220 },
+      { "type": "select", "id": "alignment", "label": "Alignement (ordinateur)", "options": [
+        { "value": "left", "label": "Gauche" }, { "value": "center", "label": "Centre" }, { "value": "right", "label": "Droite" }
+      ], "default": "center" },
+      { "type": "range", "id": "span", "label": "Largeur sur ordinateur (colonnes sur 12)", "min": 2, "max": 12, "step": 1, "default": 3 },
+      { "type": "select", "id": "span_mobile", "label": "Largeur sur mobile", "options": [ { "value": "1", "label": "Demi" }, { "value": "2", "label": "Pleine" } ], "default": "2" }
+    ] },
+    { "type": "text", "name": "Texte", "settings": [
+      { "type": "text", "id": "heading", "label": "Titre", "default": "À propos" },
+      { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>MerryCrate rassemble des idées cadeaux de Noël pour toute la famille, rangées par catégorie.</p>" },
+      { "type": "text", "id": "email", "label": "E-mail de contact", "info": "Affiché seulement s'il est rempli." },
+      { "type": "range", "id": "span", "label": "Largeur sur ordinateur (colonnes sur 12)", "min": 2, "max": 12, "step": 1, "default": 3 },
+      { "type": "select", "id": "span_mobile", "label": "Largeur sur mobile", "options": [ { "value": "1", "label": "Demi" }, { "value": "2", "label": "Pleine" } ], "default": "2" }
+    ] },
+    { "type": "link_list", "name": "Menu", "settings": [
+      { "type": "text", "id": "heading", "label": "Titre", "default": "Liens utiles" },
+      { "type": "link_list", "id": "menu", "label": "Menu" },
+      { "type": "range", "id": "span", "label": "Largeur sur ordinateur (colonnes sur 12)", "min": 2, "max": 12, "step": 1, "default": 3 },
+      { "type": "select", "id": "span_mobile", "label": "Largeur sur mobile", "options": [ { "value": "1", "label": "Demi" }, { "value": "2", "label": "Pleine" } ], "default": "2" }
+    ] },
+    { "type": "email_signup", "name": "Inscription e-mail", "limit": 1, "settings": [
+      { "type": "text", "id": "heading", "label": "Titre", "default": "Abonnez-vous à nos e-mails" },
+      { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Soyez parmi les premiers à découvrir nos nouvelles idées cadeaux et nos offres.</p>" },
+      { "type": "text", "id": "placeholder", "label": "Texte du champ", "default": "Votre adresse e-mail" },
+      { "type": "text", "id": "success", "label": "Message de confirmation", "default": "Merci ! Votre inscription est bien enregistrée." },
+      { "type": "range", "id": "span", "label": "Largeur sur ordinateur (colonnes sur 12)", "min": 2, "max": 12, "step": 1, "default": 3 },
+      { "type": "select", "id": "span_mobile", "label": "Largeur sur mobile", "options": [ { "value": "1", "label": "Demi" }, { "value": "2", "label": "Pleine" } ], "default": "2" }
+    ] }
+  ]
+}
+{% endschema %}

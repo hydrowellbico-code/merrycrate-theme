@@ -1,0 +1,27 @@
+{%- comment -%} Tiroir panier : rempli côté client depuis /cart.js par merrycrate.js. {%- endcomment -%}
+<div class="drawer" id="CartDrawer" data-cart-drawer aria-hidden="true">
+  <div class="drawer__bg" data-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="CartDrawerTitle" tabindex="-1">
+    <div class="drawer__head">
+      <h2 class="drawer__title" id="CartDrawerTitle">Votre panier <span data-cart-count-label>({{ cart.item_count }})</span></h2>
+      <button type="button" class="iconbtn" data-close aria-label="Fermer le panier">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div class="drawer__body">
+      <ul class="cd__items" data-cart-items role="list"></ul>
+      {% render 'cart-upsell' %}
+      <div class="cd__empty" data-cart-empty{% if cart.item_count > 0 %} hidden{% endif %}>
+        <b aria-hidden="true">{% render 'icon', name: 'shopping-bag', size: 44, stroke: 1.5 %}</b>
+        <p>Votre panier est encore vide.</p>
+        <a class="btn btn--pine" href="/collections">Voir nos idées cadeaux</a>
+      </div>
+    </div>
+    <div class="drawer__foot" data-cart-foot{% if cart.item_count == 0 %} hidden{% endif %}>
+      <div class="cd__sub"><span>Sous-total</span><span data-cart-total>{{ cart.total_price | money }}</span></div>
+      <p class="cd__note">Frais d'expédition calculés au paiement.</p>
+      <form action="{{ routes.cart_url | default: '/cart' }}" method="post">
+        <button type="submit" name="checkout" class="btn btn--berry btn--block">Passer commande</button>
+      </form>
+      <a class="cd__cont" href="{{ routes.cart_url | default: '/cart' }}">Voir le panier</a>
+    </div>
+  </div>
+</div>

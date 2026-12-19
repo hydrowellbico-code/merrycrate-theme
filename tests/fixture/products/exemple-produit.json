@@ -1,0 +1,155 @@
+{
+  "handle": "exemple-produit",
+  "status": "pret",
+  "category": "idees-malines",
+  "_note": "Produit de TEST pour l'aperçu local uniquement. Jamais exporté, jamais listé. Tous les textes sont des exemples.",
+  "scrub": [],
+  "title": "Titre du produit (exemple)",
+  "seo_title": "",
+  "seo_description": "",
+  "badge": "",
+  "pitch": "<p>Texte d'introduction du produit (exemple).</p>",
+  "bullets": [
+    "Point fort 1",
+    "Point fort 2",
+    "Point fort 3"
+  ],
+  "sections": [
+    {
+      "title": "Titre de l'accordéon 1",
+      "html": "<p>Texte de l'accordéon 1.</p>"
+    },
+    {
+      "title": "Titre de l'accordéon 2",
+      "html": "<p>Texte de l'accordéon 2.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Question 1 ?",
+      "a": "<p>Réponse 1.</p>"
+    },
+    {
+      "q": "Question 2 ?",
+      "a": "<p>Réponse 2.</p>"
+    },
+    {
+      "q": "Question 3 ?",
+      "a": "<p>Réponse 3.</p>"
+    }
+  ],
+  "option_name": "Formule",
+  "variants": [
+    {
+      "title": "Formule 1",
+      "price": 10.0,
+      "compare_at_price": 20.0
+    },
+    {
+      "title": "Formule 2",
+      "price": 20.0,
+      "compare_at_price": 40.0,
+      "tag": "Étiquette (exemple)",
+      "show_save": true
+    },
+    {
+      "title": "Formule 3",
+      "price": 30.0,
+      "compare_at_price": 60.0
+    }
+  ],
+  "images": [
+    {
+      "file": "01.png",
+      "source": "",
+      "alt": "Photo 1 (exemple)"
+    },
+    {
+      "file": "02.png",
+      "source": "",
+      "alt": "Photo 2 (exemple)"
+    },
+    {
+      "file": "03.png",
+      "source": "",
+      "alt": "Photo 3 (exemple)"
+    },
+    {
+      "file": "04.png",
+      "source": "",
+      "alt": "Photo 4 (exemple)"
+    },
+    {
+      "file": "05.png",
+      "source": "",
+      "alt": "Photo 5 (exemple)"
+    },
+    {
+      "file": "06.png",
+      "source": "",
+      "alt": "Photo 6 (exemple)"
+    }
+  ],
+  "page": {
+    "rating_text": "Texte de la note (exemple)",
+    "steps": {
+      "heading": "Titre de la section étapes (exemple)",
+      "lead": "Texte d'introduction des étapes (exemple).",
+      "items": [
+        {
+          "title": "Titre de l'étape 1",
+          "text": "Texte de l'étape 1"
+        },
+        {
+          "title": "Titre de l'étape 2",
+          "text": "Texte de l'étape 2"
+        },
+        {
+          "title": "Titre de l'étape 3",
+          "text": "Texte de l'étape 3"
+        }
+      ]
+    },
+    "splits": [
+      {
+        "image": 2,
+        "heading": "Titre du bloc image/texte 1",
+        "html": "<p>Texte du bloc image/texte 1.</p>"
+      },
+      {
+        "image": 3,
+        "heading": "Titre du bloc image/texte 2",
+        "html": "<p>Texte du bloc image/texte 2.</p>"
+      }
+    ],
+    "compare": {
+      "heading": "Titre de la comparaison (exemple)",
+      "lead": "Texte d'introduction de la comparaison (exemple).",
+      "us_label": "Nous (exemple)",
+      "them_label": "Les autres (exemple)",
+      "rows": [
+        {
+          "label": "Ligne de comparaison 1",
+          "us": true,
+          "them": false
+        },
+        {
+          "label": "Ligne de comparaison 2",
+          "us": true,
+          "them": false
+        },
+        {
+          "label": "Ligne de comparaison 3",
+          "us": true,
+          "them": false
+        },
+        {
+          "label": "Ligne de comparaison 4",
+          "us": true,
+          "them": true
+        }
+      ]
+    },
+    "marquee": "Texte de la bande défilante"
+  }
+}

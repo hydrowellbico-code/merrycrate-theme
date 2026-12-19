@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {
+        "heading": "Page introuvable",
+        "text": "Ce lien s'est perdu sous le sapin. Retrouvez nos idées cadeaux ou revenez à l'accueil."
+      }
+    }
+  },
+  "order": ["main"]
+}

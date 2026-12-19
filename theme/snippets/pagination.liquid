@@ -1,0 +1,8 @@
+{%- comment -%} Pagination simple (précédent · page x sur y · suivant). Paramètre : paginate. {%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+<nav class="pager" aria-label="Pagination">
+  {%- if paginate.previous and paginate.previous.url -%}<a href="{{ paginate.previous.url }}" rel="prev">{% render 'icon', name: 'chevron-left' %}<span class="sr">Page précédente</span></a>{%- endif -%}
+  <span class="is-current" aria-current="page">Page {{ paginate.current_page }} sur {{ paginate.pages }}</span>
+  {%- if paginate.next and paginate.next.url -%}<a href="{{ paginate.next.url }}" rel="next">{% render 'icon', name: 'chevron-right' %}<span class="sr">Page suivante</span></a>{%- endif -%}
+</nav>
+{%- endif -%}

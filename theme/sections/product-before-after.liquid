@@ -1,0 +1,29 @@
+{%- comment -%}
+  Avant / après à curseur, données : product.metafields.custom.media.value.before_after
+  { eyebrow, heading, lead, hint, before, after (URL d'image), before_label, after_label }
+{%- endcomment -%}
+{%- assign b = product.metafields.custom.media.value.before_after -%}
+{%- if b.before and b.before != blank and b.after and b.after != blank -%}
+<section class="pp-sec pp-sky"><div class="pp-wrap pp-ba{% if b.lead == blank %} pp-ba--stack{% endif %}">
+  <div class="pp-ba__txt">
+    {%- if b.eyebrow and b.eyebrow != blank -%}<p class="pp-kick">{{ b.eyebrow | escape }}</p>{%- endif -%}
+    {%- if b.heading and b.heading != blank -%}<h2>{{ b.heading | escape }}</h2>{%- endif -%}
+    {%- if b.lead and b.lead != blank -%}<p class="lead">{{ b.lead | escape }}</p>{%- endif -%}
+  </div>
+  <div>
+    <div class="ba" data-ba style="--pos:50%">
+      <img class="ba__img" src="{{ b.after }}" alt="{{ b.after_label | default: 'Après' | escape }}" loading="lazy" width="1000" height="750">
+      <img class="ba__img ba__img--before" src="{{ b.before }}" alt="{{ b.before_label | default: 'Avant' | escape }}" loading="lazy" width="1000" height="750">
+      <span class="ba__lab ba__lab--b">{{ b.before_label | default: 'Avant' | escape }}</span>
+      <span class="ba__lab ba__lab--a">{{ b.after_label | default: 'Après' | escape }}</span>
+      <span class="ba__line" aria-hidden="true"><span class="ba__knob">{% render 'icon', name: 'chevron-left' %}{% render 'icon', name: 'chevron-right' %}</span></span>
+      <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-label="Comparer avant et après" data-ba-range>
+    </div>
+    {%- if b.hint and b.hint != blank -%}<p class="ba__hint">{{ b.hint | escape }}</p>{%- endif -%}
+  </div>
+</div></section>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Fiche : avant / après", "settings": [] }
+{% endschema %}

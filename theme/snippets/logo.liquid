@@ -1,0 +1,7 @@
+{%- comment -%} Logo MerryCrate : image choisie dans les réglages du thème, sinon mot-symbole (cadeau + « Merry » « Crate »). {%- endcomment -%}
+{%- if settings.logo and settings.logo != blank -%}
+  <img src="{{ settings.logo | image_url: width: 480 }}" alt="{{ shop.name | escape }}" width="{{ settings.logo.width | default: 480 }}" height="{{ settings.logo.height | default: 120 }}" loading="eager">
+{%- else -%}
+  <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="5" y="15" width="30" height="21" rx="4" fill="{{ settings.color_berry | default: '#b4162f' }}"/><rect x="3" y="10" width="34" height="8" rx="3" fill="{{ settings.color_berry_dark | default: '#8a0f23' }}"/><rect x="17.5" y="10" width="5" height="26" fill="{{ settings.color_gold | default: '#d9a441' }}"/><path d="M20 10c-2-5-9-7-9.5-3S15 10 20 10zm0 0c2-5 9-7 9.5-3S25 10 20 10z" fill="none" stroke="{{ settings.color_gold | default: '#d9a441' }}" stroke-width="2.4" stroke-linejoin="round"/></svg>
+  <span class="logo__word">Merry<i>Crate</i></span>
+{%- endif -%}

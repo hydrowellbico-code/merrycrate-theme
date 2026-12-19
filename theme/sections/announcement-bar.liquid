@@ -1,0 +1,72 @@
+{%- comment -%}
+  Bande d'annonce défilante (structure de la barre DoodlePuff) : une ligne fine qui défile en continu,
+  messages précédés de leur icône (Lucide, snippet icon), et le compte à rebours de Noël en direct (j / h / min / s).
+{%- endcomment -%}
+{%- liquid
+  assign now_year = 'now' | date: '%Y' | plus: 0
+  assign now_doy = 'now' | date: '%j' | plus: 0
+  assign xmas_doy = 359
+  assign y4 = now_year | divided_by: 4 | times: 4
+  if y4 == now_year
+    assign xmas_doy = 360
+  endif
+  assign days_left = xmas_doy | minus: now_doy
+  if days_left < 0
+    assign days_left = days_left | plus: 365
+  endif
+  assign bg = section.settings.background | default: 'pine-d'
+  assign speed = section.settings.speed | default: 30
+-%}
+{%- if section.blocks.size > 0 or section.settings.show_countdown -%}
+{%- capture group -%}
+  {%- if section.settings.show_countdown -%}
+    <span class="ann__it ann__it--count" data-xmas-live data-done="{{ section.settings.done_text | escape }}">
+      <span class="ann__emo" aria-hidden="true" data-ann-ic>{% render 'icon', name: 'tree-pine', size: 15 %}</span>
+      {%- if section.settings.countdown_label and section.settings.countdown_label != blank -%}<span>{{ section.settings.countdown_label | escape }}</span>{%- endif -%}
+      <b class="ann__clock"><span data-x="d">{{ days_left }}</span>j <span data-x="h">00</span>h <span data-x="m">00</span>min <span data-x="s">00</span>s</b>
+    </span>
+  {%- endif -%}
+  {%- for block in section.blocks -%}
+    {%- if block.settings.text and block.settings.text != blank -%}
+      <span class="ann__it">
+        {%- capture ann_ic -%}{% render 'icon', name: block.settings.emoji, size: 15 %}{%- endcapture -%}
+        {%- if ann_ic != '' -%}<span class="ann__emo" aria-hidden="true">{{ ann_ic }}</span>{%- endif -%}
+        {%- if block.settings.link and block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>{%- else -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
+      </span>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<div class="ann" role="region" aria-label="Annonces" style="--ann-bg:var(--{{ bg }});--ann-speed:{{ speed }}s">
+  <div class="ann__track" data-ann>
+    {%- for i in (1..2) -%}
+      <div class="ann__half"{% if i == 2 %} aria-hidden="true"{% endif %}>{{ group }}{{ group }}{{ group }}{{ group }}</div>
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Barre d'annonce",
+  "class": "announcement-bar-section",
+  "settings": [
+    { "type": "select", "id": "background", "label": "Couleur de fond", "options": [
+      { "value": "pine-d", "label": "Sapin foncé" }, { "value": "pine", "label": "Vert sapin" }, { "value": "berry", "label": "Rouge baie" }
+    ], "default": "pine-d" },
+    { "type": "range", "id": "speed", "label": "Durée d'un tour de défilement", "min": 15, "max": 60, "step": 5, "unit": "s", "default": 30 },
+    { "type": "checkbox", "id": "show_countdown", "label": "Afficher le compte à rebours de Noël", "default": true },
+    { "type": "text", "id": "countdown_label", "label": "Texte avant le compte à rebours", "default": "Noël dans" },
+    { "type": "text", "id": "done_text", "label": "Texte le jour de Noël", "default": "Joyeux Noël !" }
+  ],
+  "blocks": [
+    { "type": "message", "name": "Message", "settings": [
+      { "type": "select", "id": "emoji", "label": "Icône", "options": [
+        { "value": "gift", "label": "Cadeau" }, { "value": "truck", "label": "Camion" }, { "value": "sparkles", "label": "Étincelles" }, { "value": "tree-pine", "label": "Sapin" }, { "value": "clock", "label": "Horloge" }, { "value": "none", "label": "Aucune" }
+      ], "default": "gift" },
+      { "type": "text", "id": "text", "label": "Texte" },
+      { "type": "url", "id": "link", "label": "Lien" }
+    ] }
+  ],
+  "max_blocks": 6
+}
+{% endschema %}

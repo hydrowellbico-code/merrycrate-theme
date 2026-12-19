@@ -1,0 +1,24 @@
+<div class="wrap simple">
+  <h1 class="simple__title">{{ blog.title | default: 'Blog' | escape }}</h1>
+  {% paginate blog.articles by 12 %}
+    {%- if blog.articles.size > 0 -%}
+      <ul class="posts" role="list">
+        {%- for article in blog.articles -%}
+          <li class="post">
+            {%- if article.image -%}<a class="post__img" href="{{ article.url }}" tabindex="-1" aria-hidden="true"><img src="{{ article.image | image_url: width: 800 }}" alt="" width="800" height="533" loading="lazy"></a>{%- endif -%}
+            <p class="post__meta">{{ article.published_at | date: '%d/%m/%Y' }}</p>
+            <h2 class="post__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+            <p>{{ article.excerpt_or_content | strip_html | truncatewords: 26 }}</p>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- render 'pagination', paginate: paginate -%}
+    {%- else -%}
+      <div class="empty"><div class="empty__ic" aria-hidden="true">{% render 'icon', name: 'pen-line', size: 44, stroke: 1.5 %}</div><h2>Aucun article pour le moment</h2><p>Nos idées et conseils de Noël arrivent bientôt.</p></div>
+    {%- endif -%}
+  {% endpaginate %}
+</div>
+
+{% schema %}
+{ "name": "Blog", "class": "section-main-blog", "settings": [] }
+{% endschema %}
