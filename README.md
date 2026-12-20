@@ -1,71 +1,71 @@
-# MerryCrate — thème Shopify Liquid (Online Store 2.0)
+# MerryCrate — Shopify Liquid theme (Online Store 2.0)
 
-Thème Shopify **écrit à la main en Liquid**, sans thème de base (pas de Dawn) : boutique de cadeaux de Noël en français.
-Le dépôt contient le thème complet, prêt à importer (`merrycrate-theme-1.0.0.zip`), et les outils Python qui servent à l'aperçu local et à la vérification.
+Shopify theme **hand-written in Liquid**, with no base theme (no Dawn): a French-language Christmas gift store.
+The repository contains the complete theme, ready to import (`merrycrate-theme-1.0.0.zip`), and the Python tools used for the local preview and for verification.
 
-> Projet réalisé pour mon portfolio. Les marques, photos et contenus produits appartiennent à leurs propriétaires.
+> Project built for my portfolio. Brands, photos and product content belong to their respective owners.
 
-![Accueil](docs/home.jpeg)
+![Home](docs/home.jpeg)
 
-| Fiche produit | Choix du lot, bouton d'achat, réassurance |
+| Product page | Bundle choice, buy button, reassurance |
 |---|---|
-| ![Fiche produit](docs/product.jpeg) | ![Lots](docs/product-bundles.jpeg) |
+| ![Product page](docs/product.jpeg) | ![Bundles](docs/product-bundles.jpeg) |
 
-*Captures de l'aperçu local (`tools/serve.py`), à 1440 px de large.*
+*Screenshots of the local preview (`tools/serve.py`), at 1440 px wide.*
 
-## En chiffres
+## By the numbers
 
-- 30 sections, 8 snippets, 11 templates JSON, 1 layout
-- Environ 2 100 lignes de Liquid, 1 100 lignes de CSS, 600 lignes de JavaScript (vanilla, sans dépendance)
-- Toutes les sections ont un `{% schema %}` : textes, images, collections, menus, couleurs, marges et icônes se règlent depuis l'éditeur de thème
-- Polices Poppins hébergées dans le thème (`assets/*.woff2`, préchargées)
+- 30 sections, 8 snippets, 11 JSON templates, 1 layout
+- About 2,100 lines of Liquid, 1,100 lines of CSS, 600 lines of JavaScript (vanilla, no dependencies)
+- Every section has a `{% schema %}`: texts, images, collections, menus, colors, spacing and icons are all set from the theme editor
+- Poppins fonts hosted in the theme (`assets/*.woff2`, preloaded)
 
 ## Structure
 
 ```
 theme/
-├── layout/theme.liquid          variables CSS tirées des réglages, SEO / Open Graph, tiroir panier global
-├── config/settings_schema.json  couleurs, logo, arrondis, largeur de page, réseaux sociaux, upsell panier, pays forcé
+├── layout/theme.liquid          CSS variables from theme settings, SEO / Open Graph, global cart drawer
+├── config/settings_schema.json  colors, logo, corner radius, page width, social links, cart upsell, forced country
 ├── locales/fr.default.json
 ├── templates/*.json             index, product, collection, list-collections, cart, search, page, page.contact, blog, article, 404
-├── sections/                    30 sections (détail ci-dessous)
+├── sections/                    30 sections (details below)
 ├── snippets/                    product-card, cart-drawer, cart-upsell, icon, logo, pagination, category-row, category-tile
-└── assets/                      merrycrate.css, merrycrate.js, polices woff2
+└── assets/                      merrycrate.css, merrycrate.js, woff2 fonts
 ```
 
 ### Sections
 
-**Globales** : `announcement-bar` (bandeau défilant avec compte à rebours jusqu'à Noël), `header` (menu avec méga-menu des catégories, au survol à la souris et au clic sur écran tactile, accessible au clavier), `footer` (blocs image / texte / liste de liens / inscription e-mail, menu légal, bouton retour en haut).
+**Global**: `announcement-bar` (scrolling banner with a countdown to Christmas), `header` (menu with a category mega menu, on mouse hover and on tap on touch screens, keyboard accessible), `footer` (image / text / link list / email signup blocks, legal menu, back-to-top button).
 
-**Accueil** (`templates/index.json`) : `hero` (titre avec mot mis en avant, 2 boutons, badges, cartes produits tirées d'une collection), `marquee`, `category-tiles`, `featured-collection`, `countdown` (calculé dans le navigateur), `category-rows` (une rangée de produits par collection du menu), `image-with-text`, `perks`, `newsletter` (formulaire `customer` natif de Shopify).
+**Home** (`templates/index.json`): `hero` (title with a highlighted word, 2 buttons, badges, product cards pulled from a collection), `marquee`, `category-tiles`, `featured-collection`, `countdown` (computed in the browser), `category-rows` (one row of products per menu collection), `image-with-text`, `perks`, `newsletter` (Shopify's native `customer` form).
 
-**Fiche produit** (`templates/product.json`, 11 sections dans l'ordre) :
+**Product page** (`templates/product.json`, 11 sections in order):
 `main-product` → `product-steps` → `product-split` ×2 → `product-before-after` → `product-videos` ×2 → `product-compare` → `product-marquee` → `product-reviews` → `product-faq`.
 
-**Pages système** : `main-collection` (tri, pagination, état vide), `main-list-collections`, `main-cart`, `main-search`, `main-page`, `contact-form` (`{% form 'contact' %}`), `main-blog`, `main-article`, `main-404`.
+**System pages**: `main-collection` (sorting, pagination, empty state), `main-list-collections`, `main-cart`, `main-search`, `main-page`, `contact-form` (`{% form 'contact' %}`), `main-blog`, `main-article`, `main-404`.
 
-## La fiche produit
+## The product page
 
-- **Galerie** : flèches, compteur `n / N`, vignettes, et une vidéo insérable entre deux photos (métachamp `custom.media`).
-- **Prix** : prix, prix barré et pourcentage d'économie arrondi, calculés en Liquid et mis à jour en JS quand on change de variante.
-- **Cartes de lots** : chaque variante est une carte `role="radio"` avec un badge (« Le plus populaire », « Meilleure offre ») et l'économie en % ou en montant. Ces extras viennent d'un **métachamp JSON** `custom.page`, sans application tierce.
-- **Options en plus** (blocs `addon`, 3 au maximum) : cases à cocher qui ajoutent un 2ᵉ produit au panier avec le principal.
-- **Tuiles de confiance** (blocs `trust`), ligne des moyens de paiement, **barre d'achat collante** qui apparaît au défilement.
-- **Accordéons générés depuis la description** : la description HTML est découpée sur `<h3>`. Le texte avant le premier `<h3>` sert d'intro, chaque `<h3>` devient un `<details>`, et la partie « Questions fréquentes » part dans la section FAQ.
-- **Sections riches pilotées par métachamps** : étapes, blocs image/texte alternés (image à gauche ou à droite selon le rang), comparatif « nous / les autres », vidéos, avant / après.
-- **Avis** : un bloc d'application (`@app` : Judge.me, Loox…) remplace la section s'il est ajouté. Sinon, avis lus dans le métachamp `custom.avis`.
-- **JSON-LD `Product`** (prix, devise, disponibilité) pour le SEO.
-- Règle du thème : **aucun texte par défaut inventé**. Un réglage vide ou une donnée absente masque l'élément.
+- **Gallery**: arrows, `n / N` counter, thumbnails, and a video that can be inserted between two photos (`custom.media` metafield).
+- **Price**: price, compare-at price and rounded savings percentage, computed in Liquid and updated in JS when the variant changes.
+- **Bundle cards**: each variant is a `role="radio"` card with a badge ("Le plus populaire", "Meilleure offre") and the savings as a % or an amount. These extras come from a **JSON metafield** `custom.page`, with no third-party app.
+- **Extra options** (`addon` blocks, 3 maximum): checkboxes that add a 2nd product to the cart along with the main one.
+- **Trust tiles** (`trust` blocks), payment methods row, **sticky buy bar** that appears on scroll.
+- **Accordions generated from the description**: the HTML description is split on `<h3>`. The text before the first `<h3>` serves as the intro, each `<h3>` becomes a `<details>`, and the "Questions fréquentes" part goes to the FAQ section.
+- **Rich sections driven by metafields**: steps, alternating image/text blocks (image on the left or right depending on the rank), "us / the others" comparison, videos, before / after.
+- **Reviews**: an app block (`@app`: Judge.me, Loox…) replaces the section if added. Otherwise, reviews are read from the `custom.avis` metafield.
+- **`Product` JSON-LD** (price, currency, availability) for SEO.
+- Theme rule: **no invented default text**. An empty setting or missing data hides the element.
 
-## Le panier
+## The cart
 
-- **Tiroir panier** (`snippets/cart-drawer.liquid`) rempli côté client depuis l'Ajax API (`/cart.js`, `/cart/add.js`, `/cart/change.js`) : quantités, suppression, sous-total formaté avec le `money_format` de la boutique, piège du focus, fermeture avec Échap.
-- **Upsell dans le panier** (`snippets/cart-upsell.liquid`) : collection choisie dans les réglages, ajout en un clic, les produits déjà au panier sont masqués, nombre de suggestions réglable.
-- Page `/cart` complète en repli.
+- **Cart drawer** (`snippets/cart-drawer.liquid`) filled client-side from the Ajax API (`/cart.js`, `/cart/add.js`, `/cart/change.js`): quantities, removal, subtotal formatted with the store's `money_format`, focus trap, closing with Esc.
+- **Cart upsell** (`snippets/cart-upsell.liquid`): collection chosen in the settings, one-click add, products already in the cart are hidden, adjustable number of suggestions.
+- Full `/cart` page as a fallback.
 
-## Extraits de code
+## Code excerpts
 
-Découpage de la description en intro + accordéons, en Liquid pur (version simplifiée de `sections/main-product.liquid`) :
+Splitting the description into an intro + accordions, in pure Liquid (simplified version of `sections/main-product.liquid`):
 
 ```liquid
 {%- assign parts = product.description | split: '<h3>' -%}
@@ -81,7 +81,7 @@ Découpage de la description en intro + accordéons, en Liquid pur (version simp
 {%- endfor -%}
 ```
 
-Pourcentage d'économie arrondi à l'entier le plus proche, avec des centimes entiers uniquement :
+Savings percentage rounded to the nearest integer, using whole cents only:
 
 ```liquid
 {%- liquid
@@ -93,7 +93,7 @@ Pourcentage d'économie arrondi à l'entier le plus proche, avec des centimes en
 -%}
 ```
 
-Variables CSS alimentées par les réglages du thème (`layout/theme.liquid`) :
+CSS variables fed by the theme settings (`layout/theme.liquid`):
 
 ```liquid
 <style>
@@ -106,14 +106,14 @@ Variables CSS alimentées par les réglages du thème (`layout/theme.liquid`) :
 </style>
 ```
 
-## Outils (`tools/`)
+## Tools (`tools/`)
 
-- `serve.py` : **aperçu local du thème** qui rend les fichiers Liquid avec `python-liquid`, sans Shopify. Il simule les objets `product`, `collection`, `cart`, `routes`, `settings` et `section`, les filtres `money` et `image_url`, et un panier dans un cookie.
-- `check_theme.py` : vérification statique et rendu. Elle contrôle que le JSON est valide, que les schémas existent, que les sections, blocs et réglages cités par les templates existent, que les fichiers de `render` et `asset_url` sont présents, et que les filtres interdits sont absents. Elle rend ensuite chaque route et chaque template alternatif. Dernier résultat : `OK (64 pages rendues sans erreur)`.
-- `build_zip.py` : génère le zip importable dans *Boutique en ligne → Thèmes → Ajouter un thème*.
-- `shopify_graphql/` : mutations de l'Admin API qui créent les définitions de métachamps (`custom.page`, `custom.icon`) et les collections.
+- `serve.py`: **local theme preview** that renders the Liquid files with `python-liquid`, without Shopify. It simulates the `product`, `collection`, `cart`, `routes`, `settings` and `section` objects, the `money` and `image_url` filters, and a cart stored in a cookie.
+- `check_theme.py`: static and rendering checks. It verifies that the JSON is valid, that the schemas exist, that the sections, blocks and settings referenced by the templates exist, that the `render` and `asset_url` files are present, and that forbidden filters are absent. It then renders every route and every alternate template. Latest result: `OK (64 pages rendues sans erreur)`.
+- `build_zip.py`: generates the importable zip for *Online Store → Themes → Add theme*.
+- `shopify_graphql/`: Admin API mutations that create the metafield definitions (`custom.page`, `custom.icon`) and the collections.
 
-Le catalogue produits (photos et fiches) n'est pas inclus. Pour lancer l'aperçu, il faut un dossier `catalog/` au format décrit dans `tools/mc_catalog.py`. Le produit de test `tests/fixture` (`/products/exemple-produit`) fonctionne sans catalogue.
+The product catalog (photos and product sheets) is not included. To run the preview, you need a `catalog/` folder in the format described in `tools/mc_catalog.py`. The test product `tests/fixture` (`/products/exemple-produit`) works without a catalog.
 
 ```bash
 pip install python-liquid pillow
@@ -123,4 +123,4 @@ python -I tools/serve.py --port 3320
 
 ## Stack
 
-Shopify Liquid · Online Store 2.0 (templates JSON, sections et blocs, blocs `@app`) · métachamps JSON · Ajax Cart API · CSS (variables, sans framework) · JavaScript vanilla · Python (aperçu et contrôle qualité)
+Shopify Liquid · Online Store 2.0 (JSON templates, sections and blocks, `@app` blocks) · JSON metafields · Ajax Cart API · CSS (variables, no framework) · vanilla JavaScript · Python (preview and quality checks)
